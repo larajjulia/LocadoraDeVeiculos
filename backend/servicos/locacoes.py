@@ -1,10 +1,11 @@
 from servicos.database.conector import DatabaseManager
+from typing import Optional
 
 class LocacaoDatabase():
     def __init__(self, db_provider = DatabaseManager()) -> None:
         self.db = db_provider
 
-    def get_locacao(self, cpf: str = "", placa_veiculo: str = "", id_locacao: int | None = None, data_retirada: str = ""):     
+    def get_locacao(self, cpf: str = "", placa_veiculo: str = "", id_locacao: Optional[int] = None, data_retirada: str = ""):     
         query= """ 
             SELECT c.*,
                 l.cnh,

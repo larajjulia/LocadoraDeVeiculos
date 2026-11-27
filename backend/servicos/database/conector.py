@@ -22,10 +22,13 @@ class DatabaseManager:
         try:
             self.cursor.execute(statement)
             self.conn.commit()
-        except:
+            return True
+        except Exception as e:
+            print("ERRO EXECUTE_STATEMENT:", e)
+            print("STATEMENT:", statement)
             self.conn.reset()
             return False
-        return True
+
 
     def execute_select_all(self, query: str) -> list[dict[str, Any]]:
         "Usado para SELECTS no geral"
