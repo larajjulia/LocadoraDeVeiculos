@@ -4,7 +4,6 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 from rotas.clientes import cliente_blueprint
 from rotas.carro import carros_blueprint
-from rotas.alertafaltacarro import alertafaltacarro_blueprint
 from rotas.locacoes import locacao_blueprint
 from rotas.multas import multas_blueprint
 from rotas.multas_atraso_devolucao import multas_atraso_devolucao_blueprint
@@ -25,9 +24,6 @@ app.register_blueprint(cliente_blueprint)
 
 # cadastrar a rota de carros
 app.register_blueprint(carros_blueprint)
-
-# cadastrar a rota de Alerta de Falta de carro
-app.register_blueprint(alertafaltacarro_blueprint)
 
 #cadastrar a rota de locações
 app.register_blueprint(locacao_blueprint)
