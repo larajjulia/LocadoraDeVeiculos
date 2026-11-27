@@ -1,14 +1,16 @@
 from servicos.database.conector import DatabaseManager
+from typing import Optional
 
 class MultasDataBase():
     def __init__(self, db_provider = DatabaseManager()) -> None:
         self.db = db_provider
 
-    def get_multas(self, id_locacao: int = None):
+    def get_multas(self, id_locacao: Optional[int] = None):
         query = """   
                 SELECT m.*,
                         l.cnh,
                         l.valor_locacao,
+                        l.valor_total,
                         l.hora_locacao::text AS hora_locacao,
                         l.data_retirada::text AS data_retirada,
                         l.data_devolucao_prevista::text AS data_devolucao_prevista,
@@ -17,7 +19,7 @@ class MultasDataBase():
                         l.cpf,
                         l.placa_veiculo
                 FROM multa m                 
-                LEFT JOIN locacao l ON l.id_Locacao = m.id_multa
+                LEFT JOIN locacao l ON l.id_Locacao = m.id_locacao
                 """
 
         if id_locacao:
@@ -25,7 +27,8 @@ class MultasDataBase():
                 
         return self.db.execute_select_all(query)
 
-    def registra_multa(self, valor_multa, status, id_multa):
+    def registra_multa(self, valor_multa, status, id_locacao, data_hora):
 
-        statement = f"INSERT INTO multa(valor_multa, status, id_multa) VALUES ('{valor_multa}', '{status}', '{id_multa}')"
+        statement = f"INSERT INTO multa(valor_multa, status, id_locacao, data_hora) VALUES ('{valor_multa}', '{status}', '{id_locacao}', '{data_hora}')"
+        
         self.db.execute_statement(statement)
