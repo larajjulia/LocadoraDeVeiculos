@@ -46,3 +46,13 @@ def get_carros_bloqueados():
 
     return jsonify(CarrosDoDatabase().get_carros_bloqueados(retirada, devolucao)), 200
 
+@carros_blueprint.route("/carros/historico", methods=["GET"])
+def get_historico():
+    placa = request.args.get("placa", "")
+    meses = request.args.get("meses", "")
+    
+    if not placa or not meses:
+        return jsonify("Informe a placa e o período em meses."), 400
+
+    return jsonify(CarrosDoDatabase().get_historico(placa, meses)), 200
+

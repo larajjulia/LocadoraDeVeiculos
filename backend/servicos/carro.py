@@ -100,3 +100,54 @@ class CarrosDoDatabase():
             carros = [carro for carro in carros if carro["placa_veiculo"] not in placas_bloqueadas]
 
         return carros
+    
+    def get_historico(self, placa: str, meses: int):
+        # 1. Define o intervalo uma única vez
+        limites = self.db.execute_select_all(
+            """
+            SELECT LOCALTIMESTAMP AS agora,
+                LOCALTIMESTAMP - make_interval(months => %(meses)s::int) AS comeco;
+            """,
+            {"meses": meses},
+        )[0]
+        comeco, agora = limites["comeco"], limites["agora"]
+
+        # 2. Busca locações e manutenções
+        query = """
+                SELECT 'Locado' AS situacao,
+                    GREATEST(l.datahora_retirada, %(comeco)s) AS inicio,
+                    LEAST(l.datahora_devolucao_efetiva, %(agora)s) AS fim
+                FROM locacao l
+                WHERE l.placa_veiculo = %(placa)s
+                AND l.datahora_retirada <= %(agora)s
+                AND COALESCE(l.datahora_devolucao_efetiva, %(agora)s) >= %(comeco)s
+
+                UNION ALL
+
+                SELECT 'Em Manutenção' AS situacao,
+                    GREATEST(m.inicio, %(comeco)s) AS inicio,
+                    LEAST(m.fim, %(agora)s) AS fim
+                FROM manutencao m
+                WHERE m.placa_veiculo = %(placa)s
+                AND m.inicio <= %(agora)s
+                AND COALESCE(m.fim, %(agora)s) >= %(comeco)s
+
+                ORDER BY inicio;
+                """
+        params = {"placa": placa, "comeco": comeco, "agora": agora}
+        periodos = self.db.execute_select_all(query, params)
+
+        # 3. Preenche os espaços vazios com "Disponível"
+        historico = []
+        marcador = comeco  # até onde o histórico já foi preenchido
+
+        for periodo in periodos:
+            if periodo["inicio"] > marcador:
+                historico.append({"situacao": "Disponível", "inicio": marcador, "fim": periodo["inicio"]})
+            historico.append(periodo)
+            marcador = max(marcador, periodo["fim"])
+
+        if marcador < agora:
+            historico.append({"situacao": "Disponível", "inicio": marcador, "fim": agora})
+
+        return historico

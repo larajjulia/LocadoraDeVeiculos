@@ -6,31 +6,42 @@ locacao_blueprint = Blueprint("locacao", __name__)
 
 @locacao_blueprint.route("/locacao", methods=["GET"])
 def get_locacao():
-  cpf =  request.args.get("cpf", "")
-  placa_veiculo = request.args.get("placa_veiculo", "")
-  id_locacao = request.args.get("id_locacao", "")
-  data_retirada = request.args.get("data_retirada", "")
-  linhas = LocacaoDatabase().get_locacao(cpf, placa_veiculo, id_locacao, data_retirada)
-  
-  return jsonify(linhas),200
+   cpf =  request.args.get("cpf", "")
+   placa_veiculo = request.args.get("placa_veiculo", "")
+   id_locacao = request.args.get("id_locacao", "")
+   data_retirada = request.args.get("data_retirada", "")
+   linhas = LocacaoDatabase().get_locacao(cpf, placa_veiculo, id_locacao, data_retirada)
 
+   return jsonify(linhas),200
+
+# solicitar uma locação
 @locacao_blueprint.route("/locacao_registrar", methods=["POST"])
-def post_carros():
-    json = request.get_json()
-    cnh = json.get("cnh")
-    data_retirada = json.get("data_retirada")
-    data_devolucao_prevista = json.get("data_devolucao_prevista")
-    id_locacao = json.get("id_locacao")
-    cpf = json.get("cpf")
-    placa_veiculo = json.get("placa_veiculo")
+def post_locacao():
+   json = request.get_json()
+   cnh = json.get("cnh")
+   data_retirada = json.get("data_retirada")
+   data_devolucao_prevista = json.get("data_devolucao_prevista")
+   data_devolucao_efetiva = json.get("data_devolucao_prevista") # temporariamente, a data efetiva é a prevista
+   id_locacao = json.get("id_locacao")
+   cpf = json.get("cpf")
+   placa_veiculo = json.get("placa_veiculo")
 
-    valor_locacao = 0
-    valor_total = 0
-    data_devolucao_efetiva = ''
+   # o valor da locação é calculada depois
+   valor_locacao = 0
+   valor_total = 0
 
+   LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
 
-    LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
-    return jsonify("Nova locação registrada!"), 200
+   LocacaoDatabase().atualiza_estado(placa_veiculo)
+
+   return jsonify("Nova locação registrada!"), 200
+
+# calcula o valor da locação solicitada
+@locacao_blueprint.route("/locacao_registrar/calcula_valor", methods=["POST"])
+def calcula_locacao():
+   id_locacao = request.args.get("id_locacao", "")
+   LocacaoDatabase().calcula_locacao(id_locacao)
+   return jsonify("Valor da locação calculado!"), 200
 
 # retorna a soma dos valores das locações realizadas em um determinado período, agrupado por categoria de veículo, contabilizando também
 # o número de locações realizadas por categoria
