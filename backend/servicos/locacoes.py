@@ -112,3 +112,38 @@ class LocacaoDatabase():
             query += f" AND CAT.Nome = '{categoria}'"
         
         return self.db.execute_select_all(query)
+
+
+#REF08: Calcula o valor total pago por um cliente em um determinado período.
+
+    def calcula_valor_total_pago(self, cpf, data_inicio, data_fim):
+        
+                query = """
+                        SELECT SUM(valor) AS total_pago
+                        FROM (
+                            SELECT l.valor_locacao AS valor
+                            FROM locacao AS l 
+                            JOIN pagamento_locacao AS pl ON pl.id_locacao = l.id_locacao
+                            WHERE l.cpf = %s
+                                AND pl.data_hora::date BETWEEN %s AND %s
+
+                            UNION ALL 
+
+                            SELECT m.valor_multa AS valor
+                            FROM multa AS m
+                            JOIN locacao AS l2  ON m.id_locacao = l2.id_locacao
+                            JOIN pagamento_multa AS pm ON pm.id_locacao = m.id_locacao AND pm.data_hora_multa = m.data_hora
+                            WHERE l2.cpf = %s AND pm.data_hora_pagamento::date BETWEEN %s AND %s
+                        ) AS pagos;
+                        """
+
+                resultado = self.db.execute_select_all(
+                    query, (cpf, data_inicio, data_fim, cpf, data_inicio, data_fim)
+    )
+
+                total = resultado[0]["total_pago"]
+
+                if total is None:
+                    return 0
+
+                return float(total)

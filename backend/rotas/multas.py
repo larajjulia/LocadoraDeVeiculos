@@ -51,3 +51,4 @@ def post_calcula_multa():
         return jsonify({"erro": "Locação não encontrada ou ainda não devolvida"}), 400
 
     return jsonify({"id_locacao": id_locacao, "valor_multa": total}), 200
+
