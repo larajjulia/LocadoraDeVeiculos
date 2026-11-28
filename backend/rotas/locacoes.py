@@ -31,7 +31,7 @@ def post_carros():
 
 # retorna a soma dos valores das locações realizadas em um determinado período, agrupado por categoria de veículo, contabilizando também
 # o número de locações realizadas por categoria
-@locacao_blueprint.route("/locacao_valor-por-categoria", methods=["GET"])
+@locacao_blueprint.route("/locacao/valor-por-categoria", methods=["GET"])
 def get_valorPorCategoria():
    data_inicio =  request.args.get("data_inicio", "")
    data_fim =  request.args.get("data_fim", "")
@@ -42,7 +42,7 @@ def get_valorPorCategoria():
 
 # retorna a soma dos valores das locações realizadas em um determinado período, agrupado por cliente, contabilizando também
 # o número de locações realizadas por categoria
-@locacao_blueprint.route("/locacao_valor-por-cliente", methods=["GET"])
+@locacao_blueprint.route("/locacao/valor-por-cliente", methods=["GET"])
 def get_valorPorCliente():
    data_inicio =  request.args.get("data_inicio", "")
    data_fim =  request.args.get("data_fim", "")
@@ -52,7 +52,7 @@ def get_valorPorCliente():
 
 
 # retorna os valores das locações realizadas em um determinado período, para um determinado cliente ou determinada categoria
-@locacao_blueprint.route("/locacao_valor-indv-cli-cat", methods=["GET"])
+@locacao_blueprint.route("/locacao/filtro-cli-cat", methods=["GET"])
 def get_valorParaCliOuCat():
    cpf =  request.args.get("cpf", "")
    categoria =  request.args.get("categoria", "")
