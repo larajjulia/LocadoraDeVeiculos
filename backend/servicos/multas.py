@@ -32,3 +32,42 @@ class MultasDataBase():
         statement = f"INSERT INTO multa(valor_multa, status, id_locacao, data_hora) VALUES ('{valor_multa}', '{status}', '{id_locacao}', '{data_hora}')"
         
         self.db.execute_statement(statement)
+
+    #RF06
+    def get_exibeMultas(self, nome, id_locacao, categoria, dataI, dataF):
+
+        query = """
+                SELECT m.* c.nome AS cliente,
+                c.cpf,
+                car.modelo,
+                car.categoria
+                FROM multa m
+                JOIN locacao l ON l.id_locacao = m.id_locacao
+                JOIN cliente c ON c.cpf = l.cpf
+                JOIN carro car ON car.placa = l.placa_veiculo
+                """
+
+        params = []
+
+        if id_locacao:
+             sql += "AND m.id_locacao = %s"
+             params.append(id_locacao)
+
+        if nome:
+            sql += "AND c.nome ILIKE %s"
+            params.append(f"%{nome}%")
+
+        if categoria:
+            sql += "AND car.categoria ILIKE %s"
+            params.append(f"%{categoria}%")
+
+        if dataI:
+            sql += "AND m.data_hora >= %s"
+            params.append(dataI)
+
+        if dataF:
+            sql += "AND m.data_hora < %s"
+            params.append(dataF)
+          
+        return self.db.execute(query,params)
+
