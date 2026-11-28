@@ -55,12 +55,9 @@ class CarrosDoDatabase():
         bloqueados = self.get_carros_bloqueados(retirada, devolucao)
         placas_bloqueadas = {carro["placa_veiculo"] for carro in bloqueados}
 
-        query = """
-                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado
-                FROM carro c
-                WHERE c.modelo = %(modelo)s
-                AND NOT EXISTS (
-                    SELECT l.placa_veiculo
+        filtro_locacao = """
+                NOT EXISTS (
+                    SELECT 1
                     FROM locacao l
                     WHERE l.placa_veiculo = c.placa_veiculo
                     AND l.datahora_retirada <= %(devolucao)s::timestamp
@@ -70,9 +67,36 @@ class CarrosDoDatabase():
                             THEN 'infinity'::timestamp
                             ELSE COALESCE(l.datahora_devolucao_efetiva, l.datahora_devolucao_prevista)
                         END >= %(retirada)s::timestamp
-                );
+                )
+                """
+
+        query = f"""
+                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, ca.valor_diaria
+                FROM carro c INNER JOIN categoria ca ON c.categoria = ca.id_categoria
+                WHERE c.modelo = %(modelo)s
+                AND {filtro_locacao};
                 """
         params = {"modelo": modelo, "retirada": retirada, "devolucao": devolucao}
         carros = self.db.execute_select_all(query, params)
+        carros = [carro for carro in carros if carro["placa_veiculo"] not in placas_bloqueadas]
 
-        return [carro for carro in carros if carro["placa_veiculo"] not in placas_bloqueadas]
+        if not carros:
+            query2 = f"""
+                    SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, ca.valor_diaria
+                    FROM carro c INNER JOIN categoria ca ON c.categoria = ca.id_categoria
+                    WHERE c.categoria = (
+                        SELECT categoria FROM carro WHERE modelo = %(modelo)s LIMIT 1
+                    )
+                    AND c.modelo <> %(modelo)s
+                    AND ca.valor_diaria / (
+                        SELECT ca2.valor_diaria
+                        FROM carro c2 INNER JOIN categoria ca2 ON c2.categoria = ca2.id_categoria
+                        WHERE c2.modelo = %(modelo)s
+                        LIMIT 1
+                    ) BETWEEN 0.85 AND 1.15
+                    AND {filtro_locacao};
+                    """
+            carros = self.db.execute_select_all(query2, params)
+            carros = [carro for carro in carros if carro["placa_veiculo"] not in placas_bloqueadas]
+
+        return carros
