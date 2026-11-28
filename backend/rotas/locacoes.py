@@ -7,7 +7,10 @@ locacao_blueprint = Blueprint("locacao", __name__)
 @locacao_blueprint.route("/locacao", methods=["GET"])
 def get_locacao():
   cpf =  request.args.get("cpf", "")
-  linhas = LocacaoDatabase().get_locacao(cpf)
+  placa_veiculo = request.args.get("placa_veiculo", "")
+  id_locacao = request.args.get("id_locacao", "")
+  data_retirada = request.args.get("data_retirada", "")
+  linhas = LocacaoDatabase().get_locacao(cpf, placa_veiculo, id_locacao, data_retirada)
   
   return jsonify(linhas),200
 
@@ -17,7 +20,6 @@ def post_carros():
     cnh = json.get("cnh")
     valor_locacao = json.get("valor_locacao")
     valor_total = json.get("valor_total")
-    hora_locacao = json.get("hora_locacao")
     data_retirada = json.get("data_retirada")
     data_devolucao_prevista = json.get("data_devolucao_prevista")
     data_devolucao_efetiva = json.get("data_devolucao_efetiva")
@@ -26,7 +28,7 @@ def post_carros():
     placa_veiculo = json.get("placa_veiculo")
 
 
-    LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, hora_locacao, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
+    LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
     return jsonify("Nova locação registrada!"), 200
 
 # retorna a soma dos valores das locações realizadas em um determinado período, agrupado por categoria de veículo, contabilizando também

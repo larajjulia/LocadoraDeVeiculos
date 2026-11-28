@@ -14,10 +14,9 @@ class MultasDataBase():
                         l.cnh,
                         l.valor_locacao,
                         l.valor_total,
-                        l.hora_locacao::text AS hora_locacao,
-                        l.data_retirada::text AS data_retirada,
-                        l.data_devolucao_prevista::text AS data_devolucao_prevista,
-                        l.data_devolucao_efetiva::text AS data_devolucao_efetiva,
+                        l.datahora_retirada::text AS data_retirada,
+                        l.datahora_devolucao_prevista::text AS data_devolucao_prevista,
+                        l.datahora_devolucao_efetiva::text AS data_devolucao_efetiva,
                         l.id_locacao,
                         l.cpf,
                         l.placa_veiculo
