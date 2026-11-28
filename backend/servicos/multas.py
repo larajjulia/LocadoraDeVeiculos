@@ -36,7 +36,7 @@ class MultasDataBase():
         
         self.db.execute_statement(statement)
 
-    #RF07
+    #RF07 exibir multas por periodo
     def get_exibeMultas(self, nome, id_locacao, categoria, dataI, dataF):
 
         query = """
