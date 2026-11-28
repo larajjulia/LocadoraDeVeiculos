@@ -21,7 +21,7 @@ def post_multas():
     MultasDataBase().registra_multa(valor_multa, status, id_locacao, data_hora)
     return jsonify("Inserir Multa")
 
-#RF06 Exibir valor das multas geradas em um periodo, pesquisa por cliente ou categoria 
+#RF07 Exibir valor das multas geradas em um periodo, pesquisa por cliente ou categoria 
 @multas_blueprint.route("/multas_exibir", methods=["GET"])
 def get_exibeMultas():
     nome_completo = request.args.get("nome_completo", "")
@@ -33,3 +33,21 @@ def get_exibeMultas():
     linhas = MultasDataBase().get_exibeMultas(nome_completo, id_locacao, categoria, dataI, dataF)
     return jsonify(linhas),200  
     
+
+
+@multas_blueprint.route("/multas/calcular", methods=["POST"])
+def post_calcula_multa():
+    json = request.get_json()
+    id_locacao = json.get("id_locacao")
+    grau = json.get("grau")
+
+    try:
+        total = MultasDataBase().calcula_multa(id_locacao, grau)
+
+    except ValueError as e:
+        return jsonify({"erro": str(e)}), 409
+
+    if total is None:
+        return jsonify({"erro": "Locação não encontrada ou ainda não devolvida"}), 400
+
+    return jsonify({"id_locacao": id_locacao, "valor_multa": total}), 200
