@@ -75,3 +75,19 @@ def get_valorParaCliOuCat():
    linhas = LocacaoDatabase().get_valoresParaCliOuCat(cpf, categoria, data_inicio, data_fim)
 
    return jsonify(linhas),200
+
+
+#RF08 Calcula o valor total pago por um cliente em um determinado período.
+
+@locacao_blueprint.route("/locacao/total-pago", methods=["GET"])
+def get_total_pago():
+   cpf =  request.args.get("cpf", "")
+   data_inicio = request.args.get("data_inicio", "")
+   data_fim = request.args.get("data_fim", "")
+
+   if not cpf or not data_inicio or not data_fim:
+      return jsonify({"erro": "Informe cpf, data_inicio e data_fim"}), 400
+
+   total = LocacaoDatabase().calcula_valor_total_pago(cpf, data_inicio, data_fim)
+   return jsonify({"cpf": cpf, "data_inicio": data_inicio,"data_fim": data_fim, "total_pago": total}), 200
+
