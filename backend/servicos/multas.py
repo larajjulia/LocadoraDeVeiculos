@@ -46,7 +46,7 @@ class MultasDataBase():
 
         query = """
                 SELECT m.*,
-                c.nome AS cliente,
+                c.nome_completo AS cliente,
                 c.cpf,
                 car.modelo,
                 cat.nome AS categoria
@@ -54,7 +54,7 @@ class MultasDataBase():
                 JOIN locacao l ON l.id_locacao = m.id_locacao
                 JOIN cliente c ON c.cpf = l.cpf
                 JOIN carro car ON car.placa_veiculo = l.placa_veiculo
-                JOIN categoria cat ON cat.id_categoria = car.
+                JOIN categoria cat ON cat.id_categoria = car.categoria
                 WHERE m.data_hora >= %s
                 AND m.data_hora < %s
                 """
@@ -62,20 +62,20 @@ class MultasDataBase():
         params = [dataI, dataF]
 
         if id_locacao:
-             query += "m.id_locacao = %s"
+             query += "AND m.id_locacao = %s"
              params.append(id_locacao)
 
         if nome:
-            query += "c.nome ILIKE %s" #ILIKE procura por caracteres maisculos ou nao
+            query += "AND c.nome_completo ILIKE %s" #ILIKE procura por caracteres maisculos ou nao
             params.append(f"%{nome}%")
 
         if categoria:
-            query +="car.categoria ILIKE %s"
+            query +="AND cat.nome ILIKE %s"
             params.append(f"%{categoria}%")
 
         query += "ORDER BY m.data_hora DESC"
           
-        return self.db.execute(query,params)
+        return self.db.execute_select_all(query,params)
 
 
     
