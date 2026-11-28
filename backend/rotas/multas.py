@@ -30,8 +30,8 @@ def get_exibeMultas():
     dataI = request.args.get("dataI", "")
     dataF = request.args.get("dataF", "")
 
-    linhas = MultasDataBase().get_exibeMultas(nome_completo, id_locacao, categoria, dataI, dataF)
-    return jsonify(linhas),200  
+    resultado = MultasDataBase().get_exibeMultas( dataI, dataF, nome_completo, id_locacao, categoria)
+    return jsonify(resultado),200  
     
 
 #RF06 Calcula multas por atraso de devolução ou avarias geradas

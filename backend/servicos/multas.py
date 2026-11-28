@@ -36,42 +36,49 @@ class MultasDataBase():
         self.db.execute_statement(statement)
 
     #RF07 exibir multas por periodo
-    def get_exibeMultas(self, nome, id_locacao, categoria, dataI, dataF):
+    def get_exibeMultas(self, dataI, dataF, nome=None , id_locacao=None, categoria=None):
+
+        nome = nome.strip() if nome else None
+        categoria = categoria.strip() if categoria else None
+
+        if not nome and not categoria:
+            raise ValueError("Informe pelo menos o nome do cliente ou a categoria do veiculo.")
 
         query = """
-                SELECT m.* c.nome AS cliente,
+                SELECT m.*,
+                c.nome AS cliente,
                 c.cpf,
                 car.modelo,
-                car.categoria
+                cat.nome AS categoria
                 FROM multa m
                 JOIN locacao l ON l.id_locacao = m.id_locacao
                 JOIN cliente c ON c.cpf = l.cpf
-                JOIN carro car ON car.placa = l.placa_veiculo
+                JOIN carro car ON car.placa_veiculo = l.placa_veiculo
+                JOIN categoria cat ON cat.id_categoria = car.
+                WHERE m.data_hora >= %s
+                AND m.data_hora < %s
                 """
-
-        params = []
+        
+        params = [dataI, dataF]
 
         if id_locacao:
-             sql += "AND m.id_locacao = %s"
+             query += "m.id_locacao = %s"
              params.append(id_locacao)
 
         if nome:
-            sql += "AND c.nome ILIKE %s"
+            query += "c.nome ILIKE %s" #ILIKE procura por caracteres maisculos ou nao
             params.append(f"%{nome}%")
 
         if categoria:
-            sql += "AND car.categoria ILIKE %s"
+            query +="car.categoria ILIKE %s"
             params.append(f"%{categoria}%")
 
-        if dataI:
-            sql += "AND m.data_hora >= %s"
-            params.append(dataI)
-
-        if dataF:
-            sql += "AND m.data_hora < %s"
-            params.append(dataF)
+        query += "ORDER BY m.data_hora DESC"
           
         return self.db.execute(query,params)
+
+
+    
     def atualiza_multa(self, id_locacao, valor_multa):
 
         statement = f"UPDATE multa SET valor_multa = {valor_multa} WHERE id_locacao = {id_locacao}"
