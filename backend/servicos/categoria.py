@@ -24,7 +24,7 @@ class CategoriaDatabase():
         return self.db.execute_select_all(query)
 
     def post_categoria(self,id_categoria, nome, valor_diaria):
-            statement = f"INSERT INTO categoria (id_categoria, nome, valor_diaria) VALUES ('{id_categoria}', '{nome}', '{valor_diaria})"
+            statement = f"INSERT INTO categoria (id_categoria, nome, valor_diaria) VALUES ('{id_categoria}', '{nome}', '{valor_diaria}')"
             self.db.execute_statement(statement)
 
 

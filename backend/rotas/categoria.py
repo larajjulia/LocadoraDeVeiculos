@@ -30,7 +30,7 @@ def get_categoria_taxadeutilizacao():
     dataF = request.args.get("dataF", "")
 
     if not id_categoria or not dataI or not dataF:
-        return jsonify({"erro": "Informe id_categoria, dataI e dataF."}), 400
+        return jsonify({"Informe id_categoria, dataI e dataF."}), 400
 
     try:
         dataI = date.fromisoformat(dataI)
