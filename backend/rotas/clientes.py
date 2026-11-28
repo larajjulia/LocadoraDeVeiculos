@@ -10,7 +10,6 @@ from servicos.clientes import ClienteDatabase
 cliente_blueprint = Blueprint("cliente", __name__) # __name__ retorna o nome do módulo 
 
 @cliente_blueprint.route("/cliente_registrar", methods=["POST"]) # HTTPS POST: atualizar um recurso
-
 def post_cliente():
     json = request.get_json()
     nome = json.get("nome")
@@ -22,3 +21,11 @@ def post_cliente():
         return jsonify("Não foi possível criar a conta"), 400 # Bad Request: não conseguiu processar a requisição
 
     return jsonify("Cadastro concluído com sucesso!"), 200
+
+@cliente_blueprint.route("/clientes", methods=["GET"])
+def get_cliente():
+  cpf =  request.args.get("cpf", "")
+  nome = request.args.get("nome", "")
+  linhas = ClienteDatabase().exibe_cliente(cpf, nome)
+  
+  return jsonify(linhas),200

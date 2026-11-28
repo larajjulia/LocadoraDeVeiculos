@@ -23,3 +23,21 @@ class ClienteDatabase():
                         ok2 = self.db.execute_statement(statement2)
 
                 return ok and ok2
+
+        def exibe_cliente(self, cpf: str = "", nome: str = ""):     
+                query= """ 
+                SELECT CL.CPF, CL.Nome_completo
+                FROM Cliente AS CL
+                """
+
+                if cpf:
+                        query += f" WHERE CL.CPF = '{cpf}'"
+
+
+                if nome:
+                        if "WHERE" in query:
+                                query+= f"AND CL.Nome_completo = '{nome}'\n"
+                        else:
+                                query+= f"WHERE CL.Nome_completo = '{nome}'\n"        
+
+                return self.db.execute_select_all(query)
