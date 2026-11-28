@@ -18,14 +18,15 @@ def get_locacao():
 def post_carros():
     json = request.get_json()
     cnh = json.get("cnh")
-    valor_locacao = json.get("valor_locacao")
-    valor_total = json.get("valor_total")
     data_retirada = json.get("data_retirada")
     data_devolucao_prevista = json.get("data_devolucao_prevista")
-    data_devolucao_efetiva = json.get("data_devolucao_efetiva")
     id_locacao = json.get("id_locacao")
     cpf = json.get("cpf")
     placa_veiculo = json.get("placa_veiculo")
+
+    valor_locacao = 0
+    valor_total = 0
+    data_devolucao_efetiva = ''
 
 
     LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
