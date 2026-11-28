@@ -29,7 +29,7 @@ def post_carros():
     LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, hora_locacao, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
     return jsonify("Nova locação registrada!"), 200
 
-# retorna a soma dos valores das locações, agrupado por categoria de veículo, contabilizando também
+# retorna a soma dos valores das locações realizadas em um determinado período, agrupado por categoria de veículo, contabilizando também
 # o número de locações realizadas por categoria
 @locacao_blueprint.route("/locacao_valor-por-categoria", methods=["GET"])
 def get_valorPorCategoria():
@@ -40,12 +40,24 @@ def get_valorPorCategoria():
    return jsonify(linhas),200
 
 
-# retorna a soma dos valores das locações, agrupado por cliente, contabilizando também
+# retorna a soma dos valores das locações realizadas em um determinado período, agrupado por cliente, contabilizando também
 # o número de locações realizadas por categoria
 @locacao_blueprint.route("/locacao_valor-por-cliente", methods=["GET"])
 def get_valorPorCliente():
    data_inicio =  request.args.get("data_inicio", "")
    data_fim =  request.args.get("data_fim", "")
    linhas = LocacaoDatabase().get_valorPorCliente(data_inicio, data_fim)
+
+   return jsonify(linhas),200
+
+
+# retorna os valores das locações realizadas em um determinado período, para um determinado cliente ou determinada categoria
+@locacao_blueprint.route("/locacao_valor-indv-cli-cat", methods=["GET"])
+def get_valorParaCliOuCat():
+   cpf =  request.args.get("cpf", "")
+   categoria =  request.args.get("categoria", "")
+   data_inicio =  request.args.get("data_inicio", "")
+   data_fim =  request.args.get("data_fim", "")
+   linhas = LocacaoDatabase().get_valoresParaCliOuCat(cpf, categoria, data_inicio, data_fim)
 
    return jsonify(linhas),200
