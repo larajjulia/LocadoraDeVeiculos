@@ -28,3 +28,12 @@ def post_carros():
 
     LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, hora_locacao, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
     return jsonify("Nova locação registrada!"), 200
+
+
+@locacao_blueprint.route("/locacao_valorPorCategoria", methods=["GET"])
+def get_valorPorCategoria():
+   data_inicio =  request.args.get("data_inicio", "")
+   data_fim =  request.args.get("data_fim", "")
+   linhas = LocacaoDatabase().get_valorPorCategoria(data_inicio, data_fim)
+
+   return jsonify(linhas),200

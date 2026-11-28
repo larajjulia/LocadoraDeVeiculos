@@ -57,3 +57,17 @@ class LocacaoDatabase():
             statement = f"INSERT INTO locacao (cnh, valor_locacao, valor_total, hora_locacao, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo) VALUES ('{cnh}', '{valor_locacao}', '{valor_total}', '{hora_locacao}', {data_retirada}, '{data_devolucao_prevista}', {data_devolucao_efetiva}, {id_locacao}, {cpf}, {placa_veiculo})"
             
             return self.db.execute_statement(statement)
+
+
+    def get_valorPorCategoria(self, data_inicio: str = "", data_fim: str = ""):
+        query = f"""
+                SELECT C.Categoria, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                FROM Carro AS C, Locacao AS L
+                WHERE C.Placa_Veiculo = L.Placa_Veiculo AND
+                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                GROUP BY C.Categoria
+                ORDER BY Valor_Locacao_Total DESC;
+
+                """
+        
+        return self.db.execute_select_all(query)
