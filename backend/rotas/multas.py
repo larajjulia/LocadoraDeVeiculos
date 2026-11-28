@@ -34,7 +34,7 @@ def get_exibeMultas():
     return jsonify(linhas),200  
     
 
-
+#RF06 Calcula multas por atraso de devolução ou avarias geradas
 @multas_blueprint.route("/multas/calcular", methods=["POST"])
 def post_calcula_multa():
     json = request.get_json()
