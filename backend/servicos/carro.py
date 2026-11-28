@@ -62,3 +62,15 @@ class CarrosDoDatabase():
         params = {"modelo": modelo, "data_hora": data_hora}
 
         return self.db.execute_select_all(query, params)
+    
+    def get_carros_bloqueados(self, retirada: str, devolucao: str):
+        query = """
+                SELECT c.placa_veiculo, c.modelo
+                FROM carro c
+                INNER JOIN manutencao m ON c.placa_veiculo = m.placa_veiculo
+                WHERE m.inicio <= %(devolucao)s
+                AND COALESCE(m.fim, 'infinity'::timestamp) >= %(retirada)s
+                """
+        params = {"retirada": retirada, "devolucao": devolucao}
+
+        return self.db.execute_select_all(query, params)
