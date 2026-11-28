@@ -25,3 +25,13 @@ def post_carros():
     CarrosDoDatabase().registra_carro(categoria, placa_veiculo, modelo, quilometragem, estado, valor_seguro, valor_diaria)
     return jsonify("Cadastro de carro feito com sucesso!"), 200
 
+@carros_blueprint.route("/carros/modelos-disponiveis", methods=["GET"])
+def get_modelos_disponiveis():
+    modelo = request.args.get("modelo", "")
+    data_hora = request.args.get("data_hora", "")
+    
+    if not modelo or not data_hora:
+        return jsonify("Informe o modelo e a data/hora."), 400
+
+    return jsonify(CarrosDoDatabase().get_modelos_disponiveis(modelo, data_hora)), 200
+
