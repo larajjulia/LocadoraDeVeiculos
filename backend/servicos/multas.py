@@ -1,5 +1,8 @@
 from servicos.database.conector import DatabaseManager
 from typing import Optional
+from servicos.calculo_multa import calcular_multa_atraso
+from servicos.calculo_multa import calcular_multa_avaria
+from datetime import datetime
 
 class MultasDataBase():
     def __init__(self, db_provider = DatabaseManager()) -> None:
@@ -32,3 +35,73 @@ class MultasDataBase():
         statement = f"INSERT INTO multa(valor_multa, status, id_locacao, data_hora) VALUES ('{valor_multa}', '{status}', '{id_locacao}', '{data_hora}')"
         
         self.db.execute_statement(statement)
+
+    def atualiza_multa(self, id_locacao, valor_multa):
+
+        statement = f"UPDATE multa SET valor_multa = {valor_multa} WHERE id_locacao = {id_locacao}"
+        self.db.execute_statement(statement)
+
+    def calcula_multa(self, id_locacao, grau = None):
+
+        query = """
+                SELECT
+                        l.id_locacao,
+                        l.data_devolucao_prevista,
+                        l.data_devolucao_efetiva,
+                        c.categoria,
+                        c.valor_diaria,
+                        c.valor_seguro
+                FROM locacao l
+                JOIN carro c ON l.placa_veiculo = c.placa_veiculo
+                WHERE l.id_locacao = %s
+                """
+        resultado = self.db.execute_select_all(query, (id_locacao,))
+
+        if not resultado:
+            return None
+
+        linha = resultado[0]
+
+        if linha["data_devolucao_efetiva"] is  None:
+            return None
+
+        valor_atraso = calcular_multa_atraso(linha["data_devolucao_prevista"], linha["data_devolucao_efetiva"], float(linha["valor_diaria"]), linha["categoria"])
+
+        valor_avaria = 0
+
+        if grau:
+
+            valor_avaria = calcular_multa_avaria(grau, float(linha["valor_seguro"]))
+
+        total = valor_atraso + valor_avaria
+
+        if total > 0:
+            existente = self.db.execute_select_all(
+                "SELECT status, data_hora FROM multa WHERE id_locacao = %s",
+                (id_locacao,)
+            )
+
+            if existente:
+                if existente[0]["status"] == "Paga":
+                    raise ValueError("Multa já foi paga e não pode ser alterada")
+                data_hora = existente[0]["data_hora"]
+                self.atualiza_multa(id_locacao, total)
+
+            else:
+                data_hora = datetime.now()
+                self.registra_multa(total, "pendente", id_locacao, data_hora)
+
+            if valor_atraso > 0:
+                    self.db.execute_statement(
+                        f"INSERT INTO multa_atraso_devolucao(id_locacao, data_hora) "
+                        f"VALUES ('{id_locacao}', '{data_hora}') ON CONFLICT DO NOTHING"
+                    )
+
+            if grau:
+                    self.db.execute_statement(
+                        f"INSERT INTO multa_avaria(id_locacao, data_hora, grau) "
+                        f"VALUES ('{id_locacao}', '{data_hora}', '{grau.lower()}') ON CONFLICT DO NOTHING"
+                    )
+
+        return total
+
