@@ -82,13 +82,14 @@ class MultasDataBase():
         query = """
                 SELECT
                         l.id_locacao,
-                        l.data_devolucao_prevista,
-                        l.data_devolucao_efetiva,
-                        c.categoria,
-                        c.valor_diaria,
+                        l.datahora_devolucao_prevista,
+                        l.datahora_devolucao_efetiva,
+                        cat.nome AS categoria,
+                        cat.valor_diaria,
                         c.valor_seguro
                 FROM locacao l
                 JOIN carro c ON l.placa_veiculo = c.placa_veiculo
+                JOIN categoria cat ON cat.id_categoria = c.categoria
                 WHERE l.id_locacao = %s
                 """
         resultado = self.db.execute_select_all(query, (id_locacao,))
@@ -98,10 +99,10 @@ class MultasDataBase():
 
         linha = resultado[0]
 
-        if linha["data_devolucao_efetiva"] is  None:
+        if linha["datahora_devolucao_efetiva"] is  None:
             return None
 
-        valor_atraso = calcular_multa_atraso(linha["data_devolucao_prevista"], linha["data_devolucao_efetiva"], float(linha["valor_diaria"]), linha["categoria"])
+        valor_atraso = calcular_multa_atraso(linha["datahora_devolucao_prevista"], linha["datahora_devolucao_efetiva"], float(linha["valor_diaria"]), linha["categoria"])
 
         valor_avaria = 0
 
