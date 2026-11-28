@@ -35,3 +35,13 @@ def get_modelos_disponiveis():
 
     return jsonify(CarrosDoDatabase().get_modelos_disponiveis(modelo, data_hora)), 200
 
+@carros_blueprint.route("/carros/carros-bloqueados", methods=["GET"])
+def get_carros_bloqueados():
+    retirada = request.args.get("retirada", "")
+    devolucao = request.args.get("devolucao", "")
+    
+    if not retirada or not devolucao:
+        return jsonify("Informe a retirada e a devolucao."), 400
+
+    return jsonify(CarrosDoDatabase().get_carros_bloqueados(retirada, devolucao)), 200
+
