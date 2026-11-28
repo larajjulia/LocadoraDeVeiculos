@@ -28,115 +28,77 @@ class CategoriaDatabase():
             self.db.execute_statement(statement)
 
 
-    def get_categoria_taxadeutilizacao(self, id_categoria, dataI, dataF):
-
-        carros = self.get_locacoesCategoria(dataI, dataF, id_categoria)
-
-        for c in carros:
-          c["dias_locado"] = c["dias_locado"] or 0
-          c["taxa_utilizacao"] = self.calcula_taxa(c["dias_locado"], dataI, dataF)
-
-        return carros
-
-    def get_locacoesCategoria(self, dataF, dataI, id_categoria=None, nome= None):
-    
+    def get_veiculos_por_categoria(self, id_categoria, dataI, dataF):
         query = """
-            SELECT car.placa,
-               car.modelo,
-               cat.nome AS categoria,
-               l.id_locacao,
-               l.data_inicio,
-               l.data_fim
+            SELECT cat.nome AS categoria,
+                   car.placa_veiculo,
+                   car.modelo,
+                   COUNT(l.id_locacao) AS qtd_locacoes,
+                   ROUND(COALESCE(SUM(
+                       EXTRACT(EPOCH FROM (
+                           LEAST(COALESCE(l.datahora_devolucao_efetiva, %(dataF)s::timestamp), %(dataF)s::timestamp)
+                         - GREATEST(l.datahora_retirada, %(dataI)s::timestamp)
+                       )) / 86400.0
+                   ), 0), 2) AS dias_locado
             FROM carro car
             JOIN categoria cat ON cat.id_categoria = car.categoria
             LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
-            AND l.data_inicio < %s
-            AND l.data_fim > %s
-            WHERE car.categoria = %s
-            ORDER BY car.placa_veiculo
+                               AND l.datahora_retirada < %(dataF)s::timestamp
+                               AND COALESCE(l.datahora_devolucao_efetiva, %(dataF)s::timestamp) > %(dataI)s::timestamp
+            WHERE car.categoria = %(id_categoria)s
+            GROUP BY cat.nome, car.placa_veiculo, car.modelo
+            ORDER BY dias_locado DESC
         """
-
-        params = [dataF, dataI]
-
+        params = {"dataI": dataI, "dataF": dataF, "id_categoria": id_categoria}
         return self.db.execute(query, params)
 
-    def get_locacoesCategoria(self, dataI, dataF, id_categoria):
-
+    def get_taxa_por_categoria(self, dataI, dataF):
         query = """
-            SELECT t.placa,
-               t.modelo,
-               t.categoria,
-               COUNT(t.id_locacao) AS qtd_locacoes,
-               SUM(t.dias) AS dias_locado
-            FROM (
-            SELECT car.placa, car.modelo, cat.nome AS categoria,
-                   l.id_locacao,
-                   l.data_fim - l.data_inicio AS dias
-            FROM carro car
-            JOIN categoria cat ON cat.id_categoria = car.categoria
-            LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
-                               AND l.datahora_retirada >= %s
-                               AND l.datahora_devolucao_efetiva <= %s
-            WHERE car.categoria = %s
+            WITH por_veiculo AS (
+                SELECT car.placa_veiculo,
+                       car.categoria,
+                       COALESCE(SUM(
+                           EXTRACT(EPOCH FROM (
+                               LEAST(COALESCE(l.datahora_devolucao_efetiva, %(dataF)s::timestamp), %(dataF)s::timestamp)
+                             - GREATEST(l.datahora_retirada, %(dataI)s::timestamp)
+                           )) / 86400.0
+                       ), 0) AS dias_locado
+                FROM carro car
+                LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
+                                   AND l.datahora_retirada < %(dataF)s::timestamp
+                                   AND COALESCE(l.datahora_devolucao_efetiva, %(dataF)s::timestamp) > %(dataI)s::timestamp
+                GROUP BY car.placa_veiculo, car.categoria
+            )
+            SELECT cat.nome AS categoria,
+                   COUNT(*) AS qtd_veiculos,
+                   ROUND(SUM(pv.dias_locado), 2) AS dias_locado,
+                   ROUND(100.0 * SUM(pv.dias_locado)
+                         / (COUNT(*) * EXTRACT(EPOCH FROM (%(dataF)s::timestamp - %(dataI)s::timestamp)) / 86400.0), 2) AS taxa_utilizacao
+            FROM por_veiculo pv
+            JOIN categoria cat ON cat.id_categoria = pv.categoria
+            GROUP BY cat.nome
+            ORDER BY taxa_utilizacao DESC
+        """
+        params = {"dataI": dataI, "dataF": dataF}
+        return self.db.execute(query, params)
 
-            UNION ALL
-
-            SELECT car.placa_veiculo, car.modelo, cat.nome,
-                   l.id_locacao,
-                   l.datahora_devolucao_efetiva - %s
-            FROM carro car
-            JOIN categoria cat ON cat.id_categoria = car.categoria
-            LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
-                               AND l.datahora_retirada < %s
-                               AND l.datahora_devolucao_efetiva > %s
-                               AND l.datahora_devolucao_efetiva <= %s
-            WHERE car.categoria = %s
-
-            UNION ALL
-
-            SELECT car.placa_veiculo, car.modelo, cat.nome,
-                   l.id_locacao,
-                   %s - l.datahora_retirada
-            FROM carro car
-            JOIN categoria cat ON cat.id_categoria = car.categoria
-            LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
-                               AND l.datahora_retirada >= %s
-                               AND l.datahora_retirada < %s
-                               AND l.datahora_devolucao_efetiva > %s
-            WHERE car.categoria = %s
-
-            UNION ALL
-
-            SELECT car.placa_veiculo, car.modelo, cat.nome,
-                   l.id_locacao,
-                   %s - %s
-            FROM carro car
-            JOIN categoria cat ON cat.id_categoria = car.categoria
-            LEFT JOIN locacao l ON l.placa_veiculo = car.placa_veiculo
-                               AND l.datahora_retirada < %s
-                               AND l.datahora_devolucao_efetiva > %s
-            WHERE car.categoria = %s
-        ) t
-        GROUP BY t.placa, t.modelo, t.categoria
-        ORDER BY dias_locado DESC NULLS LAST     
-    """
-        #coloca nulos no comeco
-
-        params = [
-        dataI, dataF, id_categoria,
-        dataI, dataI, dataI, dataF, id_categoria,
-        dataF, dataI, dataF, dataF, id_categoria,
-        dataF, dataI, dataI, dataF, id_categoria,
-      ]
-
-        return self.db.execute(query, params)    
-
-#calcula a taxa de utilizacao
+    
     def calcula_taxa(self, dias_locado, dataI, dataF):
+        dias_periodo = (dataF - dataI).total_seconds() / 86400
+        if dias_periodo <= 0:
+            return 0
+        return float(dias_locado or 0) * 100 / dias_periodo
 
-       dias_periodo = (dataF - dataI).days
+    
+    
+    def get_categoria_taxadeutilizacao(self, id_categoria, dataI, dataF):
+        carros = self.get_veiculos_por_categoria(id_categoria, dataI, dataF)
+        dias_periodo = (dataF - dataI).total_seconds() / 86400
 
-       if dias_periodo <= 0:
-        return 0
+        for c in carros:
+            dias_locado = float(c["dias_locado"] or 0)
+            c["dias_locado"] = dias_locado
+            c["dias_ociosos"] = round(dias_periodo - dias_locado, 2)
+            c["taxa_utilizacao"] = round(self.calcula_taxa(dias_locado, dataI, dataF), 2)
 
-       return (dias_locado or 0) * 100 / dias_periodo
+        return carros
