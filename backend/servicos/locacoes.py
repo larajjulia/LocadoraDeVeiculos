@@ -71,3 +71,18 @@ class LocacaoDatabase():
                 """
         
         return self.db.execute_select_all(query)
+
+
+    def get_valorPorCliente(self, data_inicio: str = "", data_fim: str = ""):
+        query = f"""
+                SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                FROM Cliente AS CL, Locacao AS L
+                WHERE CL.CPF = L.CPF AND
+                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                GROUP BY CL.CPF, CL.Nome_Completo
+                ORDER BY Valor_Locacao_Total DESC;
+
+
+                """
+        
+        return self.db.execute_select_all(query)
