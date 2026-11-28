@@ -69,12 +69,14 @@ class LocacaoDatabase():
 
     def get_valorPorCategoria(self, data_inicio: str = "", data_fim: str = ""):
         query = f"""
-                SELECT C.Categoria, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
-                FROM Carro AS C, Locacao AS L
-                WHERE C.Placa_Veiculo = L.Placa_Veiculo AND
-                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
-                GROUP BY C.Categoria
+                SELECT CAT.Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                FROM Carro AS C, Locacao AS L, Categoria AS CAT
+                WHERE C.Placa_Veiculo = L.Placa_Veiculo 
+                AND C.Categoria = CAT.ID_Categoria
+                    AND L.DataHora_Retirada BETWEEN '{data_inicio}' AND '{data_fim}'
+                GROUP BY CAT.Nome
                 ORDER BY Valor_Locacao_Total DESC;
+
                 """
         
         return self.db.execute_select_all(query)
@@ -85,7 +87,7 @@ class LocacaoDatabase():
                 SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
                 FROM Cliente AS CL, Locacao AS L
                 WHERE CL.CPF = L.CPF AND
-                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                    L.DataHora_Retirada BETWEEN '{data_inicio}'::TIMESTAMP AND '{data_fim}'::TIMESTAMP
                 GROUP BY CL.CPF, CL.Nome_Completo
                 ORDER BY Valor_Locacao_Total DESC;
                 """
@@ -96,9 +98,11 @@ class LocacaoDatabase():
     def get_valoresParaCliOuCat(self, cpf: str = "", categoria: str = "", data_inicio: str = "", data_fim: str = ""):
         query = f"""
                 SELECT L.ID_Locacao, L.valor_locacao
-                FROM Locacao AS L, Cliente AS CL, Carro AS C
+                FROM Locacao AS L, Cliente AS CL, Carro AS C, Categoria AS CAT
                 WHERE L.CPF = CL.CPF AND L.Placa_Veiculo = C.Placa_Veiculo
-                    AND L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                    AND C.Categoria = CAT.ID_Categoria
+                    AND L.DataHora_Retirada BETWEEN '{data_inicio}' AND '{data_fim}'
+                    AND (CL.CPF = '{cpf}' OR CAT.Nome = '{categoria}')
                 """
 
         if cpf:
@@ -106,6 +110,6 @@ class LocacaoDatabase():
 
 
         if categoria:
-            query += f" AND C.Categoria = '{categoria}'"
+            query += f" AND CAT.Nome = '{categoria}'"
         
         return self.db.execute_select_all(query)
