@@ -7,18 +7,11 @@ class LocacaoDatabase():
 
     def get_locacao(self, cpf: str = "", placa_veiculo: str = "", id_locacao: Optional[int] = None, data_retirada: str = ""):     
         query= """ 
-            SELECT c.*,
-                l.cnh,
-                l.valor_locacao,
-                l.DataHora_retirada::text AS data_retirada,
-                l.DataHora_Devolucao_Prevista::text AS data_devolucao_prevista,
-                l.DataHora_Devolucao_Efetiva::text AS data_devolucao_efetiva,
-                l.id_locacao,
-                l.cpf,
-                l.placa_veiculo
-                FROM carro c                 
-                LEFT JOIN locacao l ON c.placa_veiculo = l.placa_veiculo
-                LEFT JOIN cliente cl ON cl.cpf = l.cpf
+                SELECT CL.Nome_Completo, CL.CPF, L.CNH, CAT.Nome, C.Placa_Veiculo, 
+                L.DataHora_Retirada, L.DataHora_Devolucao_Prevista, L.DataHora_Devolucao_Efetiva
+                FROM Carro AS C, Cliente AS CL, Locacao AS L, Categoria AS CAT
+                WHERE C.Categoria = CAT.ID_Categoria AND C.Placa_Veiculo = L.Placa_Veiculo
+                AND CL.CPF = L.CPF
                 """
 
 
@@ -65,6 +58,14 @@ class LocacaoDatabase():
               id_locacao, cpf, placa_veiculo)
 
         return self.db.execute_statement(statement, params)
+
+    def atualiza_estado(self, placa_veiculo):
+        statement = f"""
+                    UPDATE Carro
+                        SET Estado = 'Alocado' 
+                        WHERE Placa_veiculo = '{placa_veiculo}'
+                    """
+        return self.db.execute_statement(statement)
 
     def get_valorPorCategoria(self, data_inicio: str = "", data_fim: str = ""):
         query = f"""
@@ -147,3 +148,23 @@ class LocacaoDatabase():
                     return 0
 
                 return float(total)
+    def calcula_locacao (self, id_locacao: str = ""):
+        statement = f"""
+                    UPDATE Locacao AS L
+                        SET Valor_Locacao = (
+                            (CAT.Valor_Diaria + C.Valor_Seguro) * 
+                            GREATEST(CEIL(EXTRACT(EPOCH FROM (L.DataHora_Devolucao_Prevista - L.DataHora_Retirada)) / 86400), 1)
+                        )
+                        FROM Carro AS C
+                        JOIN Categoria AS CAT ON C.Categoria = CAT.ID_categoria
+                        WHERE L.Placa_Veiculo = C.Placa_Veiculo
+                        AND L.ID_Locacao = %s
+                        RETURNING 
+                            L.ID_Locacao,
+                            C.Placa_Veiculo,
+                            CAT.Valor_Diaria,
+                            C.Valor_Seguro,
+                            GREATEST(CEIL(EXTRACT(EPOCH FROM (L.DataHora_Devolucao_Prevista - L.DataHora_Retirada)) / 86400), 1) AS Num_Diarias,
+                            L.Valor_Locacao;
+                    """
+        return self.db.execute_statement(statement, (id_locacao,))
