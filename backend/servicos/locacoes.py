@@ -10,15 +10,14 @@ class LocacaoDatabase():
             SELECT c.*,
                 l.cnh,
                 l.valor_locacao,
-                l.hora_locacao::text AS hora_locacao,
-                l.data_retirada::text AS data_retirada,
-                l.data_devolucao_prevista::text AS data_devolucao_prevista,
-                l.data_devolucao_efetiva::text AS data_devolucao_efetiva,
+                l.DataHora_retirada::text AS data_retirada,
+                l.DataHora_Devolucao_Prevista::text AS data_devolucao_prevista,
+                l.DataHora_Devolucao_Efetiva::text AS data_devolucao_efetiva,
                 l.id_locacao,
                 l.cpf,
-                l.placa_veiculo_locacao
+                l.placa_veiculo
                 FROM carro c                 
-                LEFT JOIN locacao l ON c.placa_veiculo = l.placa_veiculo_locacao
+                LEFT JOIN locacao l ON c.placa_veiculo = l.placa_veiculo
                 LEFT JOIN cliente cl ON cl.cpf = l.cpf
                 """
 
@@ -53,15 +52,15 @@ class LocacaoDatabase():
         return self.db.execute_select_all(query)
 
 
-    def registra_locacao(self, cnh, valor_locacao, valor_total, hora_locacao, data_retirada,
+    def registra_locacao(self, cnh, valor_locacao, valor_total, data_retirada,
                      data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo):
         statement = """
-                    INSERT INTO locacao (cnh, valor_locacao, valor_total, hora_locacao, data_retirada,
-                             data_devolucao_prevista, data_devolucao_efetiva,
+                    INSERT INTO locacao (cnh, valor_locacao, valor_total, DataHora_Retirada,
+                             DataHora_Devolucao_Prevista, DataHora_Devolucao_Efetiva,
                              id_locacao, cpf, placa_veiculo)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """
-        params = (cnh, valor_locacao, valor_total, hora_locacao, data_retirada,
+        params = (cnh, valor_locacao, valor_total, data_retirada,
               data_devolucao_prevista, data_devolucao_efetiva or None,
               id_locacao, cpf, placa_veiculo)
 
