@@ -66,3 +66,46 @@ class LocacaoDatabase():
               id_locacao, cpf, placa_veiculo)
 
         return self.db.execute_statement(statement, params)
+
+    def get_valorPorCategoria(self, data_inicio: str = "", data_fim: str = ""):
+        query = f"""
+                SELECT C.Categoria, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                FROM Carro AS C, Locacao AS L
+                WHERE C.Placa_Veiculo = L.Placa_Veiculo AND
+                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                GROUP BY C.Categoria
+                ORDER BY Valor_Locacao_Total DESC;
+                """
+        
+        return self.db.execute_select_all(query)
+
+
+    def get_valorPorCliente(self, data_inicio: str = "", data_fim: str = ""):
+        query = f"""
+                SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                FROM Cliente AS CL, Locacao AS L
+                WHERE CL.CPF = L.CPF AND
+                    L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                GROUP BY CL.CPF, CL.Nome_Completo
+                ORDER BY Valor_Locacao_Total DESC;
+                """
+        
+        return self.db.execute_select_all(query)
+
+
+    def get_valoresParaCliOuCat(self, cpf: str = "", categoria: str = "", data_inicio: str = "", data_fim: str = ""):
+        query = f"""
+                SELECT L.ID_Locacao, L.valor_locacao
+                FROM Locacao AS L, Cliente AS CL, Carro AS C
+                WHERE L.CPF = CL.CPF AND L.Placa_Veiculo = C.Placa_Veiculo
+                    AND L.Data_Retirada BETWEEN '{data_inicio}'::DATE AND '{data_fim}'::DATE
+                """
+
+        if cpf:
+            query += f" AND CL.CPF = '{cpf}'"
+
+
+        if categoria:
+            query += f" AND C.Categoria = '{categoria}'"
+        
+        return self.db.execute_select_all(query)

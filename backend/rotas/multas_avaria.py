@@ -6,15 +6,17 @@ multas_avaria_blueprint = Blueprint("multa_avaria", __name__)
 
 @multas_avaria_blueprint.route("/multas_avaria", methods=["GET"])
 def get_multas_avaria():
-    id_multa = request.args.get("id_multa")
-    if id_multa:
-        id_multa = int(id_multa)
-    return jsonify(Multas_AvariaDataBase().get_multas_avaria(id_multa)), 200
+    id_locacao = request.args.get("id_locacao")
+    if id_locacao:
+        id_locacao = int(id_locacao)
+    return jsonify(Multas_AvariaDataBase().get_multas_avaria(id_locacao)), 200
 
 @multas_avaria_blueprint.route("/multas_avaria", methods=["POST"])
 def post_multas_avaria():
-        id_multa_avaria = json.get("id_multa_avaria")
+        json = request.get_json()
+        id_locacao = json.get("id_locacao")
         grau = json.get("grau")
-        Multas_AvariaDataBase().registra_multa_avaria(id_multa_avaria, grau)
+        data_hora = json.get("data_hora")
+        Multas_AvariaDataBase().registra_multa_avaria(id_locacao, grau, data_hora)
         return jsonify("Inserir Multa_Avaria")
 
