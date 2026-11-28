@@ -20,3 +20,22 @@ def post_multas():
     data_hora = json.get("data_hora")
     MultasDataBase().registra_multa(valor_multa, status, id_locacao, data_hora)
     return jsonify("Inserir Multa")
+
+
+
+@multas_blueprint.route("/multas/calcular", methods=["POST"])
+def post_calcula_multa():
+    json = request.get_json()
+    id_locacao = json.get("id_locacao")
+    grau = json.get("grau")
+
+    try:
+        total = MultasDataBase().calcula_multa(id_locacao, grau)
+
+    except ValueError as e:
+        return jsonify({"erro": str(e)}), 409
+
+    if total is None:
+        return jsonify({"erro": "Locação não encontrada ou ainda não devolvida"}), 400
+
+    return jsonify({"id_locacao": id_locacao, "valor_multa": total}), 200
