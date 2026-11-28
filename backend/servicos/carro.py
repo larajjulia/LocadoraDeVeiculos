@@ -56,7 +56,7 @@ class CarrosDoDatabase():
         placas_bloqueadas = {carro["placa_veiculo"] for carro in bloqueados}
 
         query = """
-                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, c.valor_diaria
+                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado
                 FROM carro c
                 WHERE c.modelo = %(modelo)s
                 AND NOT EXISTS (
