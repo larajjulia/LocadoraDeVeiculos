@@ -11,7 +11,7 @@ def get_categoria():
     id_categoria = request.args.get("id_categoria", "")
     nome = request.args.get("nome", "")
     valor_diaria = request.args.get("valor_diaria", "")
-    return jsonify(CategoriaDatabase().get_carros(id_categoria, nome, valor_diaria)), 200
+    return jsonify(CategoriaDatabase().get_categoria(id_categoria, nome, valor_diaria)), 200
 
 @categoria_blueprint.route("/categoria_registrar", methods=["POST"])
 def post_categoria():
@@ -19,7 +19,7 @@ def post_categoria():
     id_categoria = json["id_categoria"]
     nome = json["nome"]
     valor_diaria = json["valor_diaria"]
-    CategoriaDatabase().registra_categoria(id_categoria, nome, valor_diaria)
+    CategoriaDatabase().post_categoria(id_categoria, nome, valor_diaria)
     return jsonify("Cadastro feito com sucesso!"), 200
 
 
