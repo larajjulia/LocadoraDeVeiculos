@@ -1,6 +1,6 @@
 const API_URL = 'http://127.0.0.1:8000';
 
-// 1. Carrega a lista de clientes no <select> assim que a página abre
+// 1. Preenche o <select> mantendo "Selecione um cliente..." como primeira opção
 async function carregarClientesNoSelect() {
   const selectCpf = document.getElementById('input-cpf');
   if (!selectCpf) return;
@@ -9,7 +9,7 @@ async function carregarClientesNoSelect() {
     const resposta = await fetch(`${API_URL}/clientes`);
     const clientes = await resposta.json();
 
-    selectCpf.innerHTML = '<option value="">Todos os clientes...</option>';
+    selectCpf.innerHTML = '<option value="">Selecione um cliente...</option>';
 
     clientes.forEach((cli) => {
       const cpf = cli.cpf ?? cli.CPF ?? cli[0];
@@ -21,57 +21,51 @@ async function carregarClientesNoSelect() {
       selectCpf.appendChild(option);
     });
   } catch (erro) {
-    console.error('Erro ao carregar lista de clientes:', erro);
+    console.error('Erro ao carregar clientes:', erro);
     selectCpf.innerHTML = '<option value="">Erro ao carregar clientes</option>';
   }
 }
 
-// 2. Busca as multas filtradas (CPF e/ou período) e preenche <section class="cards-multas">
+// 2. Valida a seleção do cliente e busca as multas por CPF e período
 async function buscarEMostrarMultas(event) {
   if (event) event.preventDefault();
 
   const selectCpf = document.getElementById('input-cpf');
-  const cpf = selectCpf ? selectCpf.value : '';
+  const cpf = selectCpf ? selectCpf.value.trim() : '';
   const dataInicio = document.getElementById('datahora-inicio')?.value || '';
   const dataFim = document.getElementById('datahora-fim')?.value || '';
 
   const container = document.querySelector('.cards-multas');
   const spanNomeUsuario = document.querySelector('.nome-usuario');
 
-  if (!container) {
-    console.error('Elemento <section class="cards-multas"> não encontrado no HTML.');
+  if (!container) return;
+
+  // Bloqueia o filtro caso nenhum cliente tenha sido selecionado
+  if (!cpf) {
+    if (spanNomeUsuario) {
+      spanNomeUsuario.textContent = 'Seu Nome';
+    }
+    container.innerHTML = '<p>Por favor, selecione um cliente para visualizar as multas.</p>';
+    selectCpf?.focus();
     return;
   }
 
-  // Atualiza o nome do usuário no topo imediatamente com base na seleção do <select>
+  // Substitui "Seu Nome" pelo nome do cliente selecionado
   if (spanNomeUsuario && selectCpf) {
-    if (cpf) {
-      const textoOpcao = selectCpf.options[selectCpf.selectedIndex].text;
-      spanNomeUsuario.textContent = textoOpcao.split(' (')[0];
-    } else {
-      spanNomeUsuario.textContent = 'Todos os Clientes';
-    }
+    const textoOpcao = selectCpf.options[selectCpf.selectedIndex].text;
+    spanNomeUsuario.textContent = textoOpcao.split(' (')[0];
   }
 
   container.innerHTML = '<p>Buscando multas...</p>';
 
   const params = new URLSearchParams();
-  if (cpf) params.append('cpf', cpf);
+  params.append('cpf', cpf);
   if (dataInicio) params.append('datahora_inicio', dataInicio);
   if (dataFim) params.append('datahora_fim', dataFim);
 
   try {
     const resposta = await fetch(`${API_URL}/multas_cliente?${params.toString()}`);
-    const texto = await resposta.text();
-
-    let multas;
-    try {
-      multas = JSON.parse(texto);
-    } catch {
-      console.error(`Resposta inválida do servidor (Status ${resposta.status}):`, texto);
-      container.innerHTML = `<p>Erro ${resposta.status} no servidor. Verifique o terminal do Python.</p>`;
-      return;
-    }
+    const multas = await resposta.json();
 
     container.innerHTML = '';
 
@@ -85,7 +79,6 @@ async function buscarEMostrarMultas(event) {
       return;
     }
 
-    // Normaliza chaves do objeto JSON para minúsculo (evita falha entre ID_Locacao e id_locacao)
     const normalizar = (obj) => {
       if (Array.isArray(obj)) return obj;
       const novo = {};
@@ -95,7 +88,6 @@ async function buscarEMostrarMultas(event) {
       return novo;
     };
 
-    // Gera cada <article class="card"> mantendo exatamente a estrutura e classes do seu HTML/CSS
     multas.forEach((itemOriginal) => {
       const m = normalizar(itemOriginal);
 
@@ -155,7 +147,6 @@ async function buscarEMostrarMultas(event) {
   }
 }
 
-// Formata timestamp para padrão brasileiro (DD/MM/AAAA HH:MM)
 function formatarDataHora(dataStr) {
   if (!dataStr) return '-';
   const data = new Date(dataStr);
@@ -164,13 +155,16 @@ function formatarDataHora(dataStr) {
     : data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
 
-// Inicialização ao carregar a página
+// Ao abrir a página, carrega apenas o select de clientes e mantém "Seu Nome" aguardando seleção
 window.addEventListener('DOMContentLoaded', () => {
   carregarClientesNoSelect();
-  buscarEMostrarMultas();
+
+  const container = document.querySelector('.cards-multas');
+  if (container) {
+    container.innerHTML = '<p>Selecione o período em que a multa foi gerada.</p>';
+  }
 });
 
-// Evento de envio do formulário de filtro
 const formMultas = document.getElementById('form-filtro-multas');
 if (formMultas) {
   formMultas.addEventListener('submit', buscarEMostrarMultas);
