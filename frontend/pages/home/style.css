@@ -151,11 +151,11 @@ main {
 .card-botao { padding: 6px 22px; border-radius: 4px; }
 
 .pesquisa input, .filtros input {
-    background: #678ebc;
+    background: #c8d9e6;
     border-radius: 4px;
     border: none;
     padding: 12px;
-    color: white;
+    color: #2f4156;
 }
 
 .pesquisa input:focus {
@@ -163,7 +163,7 @@ main {
 }
 
 .pesquisa input::placeholder {
-    color: white;
+    color: #2f4156;
 }
 
 .pesquisa label, .filtros label {
@@ -271,4 +271,21 @@ main {
 .seta:hover {
     color: white;
     background: #0b1220;
+}
+
+.onde {
+    display: flex;
+    justify-content: space-between;
+    gap: 70px;
+    width: 84%; 
+    margin: 90px auto 32px;
+}
+
+.onde h2, .onde p {
+    color: white;
+}
+
+.onde p {
+    padding-top: 49px;
+    text-align: justify;
 }
