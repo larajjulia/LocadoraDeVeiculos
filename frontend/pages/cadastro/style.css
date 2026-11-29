@@ -2,20 +2,12 @@ body {
     display: flow-root;
     display: flex;
     flex-direction: column;
-    min-height: 200vh;
+    min-height: 100vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: "Montserrat", sans-serif;
-    color: #1c1c1c;
-    background-color: #c9dbe6;
+main {
+    flex: 1;
 }
 
 
