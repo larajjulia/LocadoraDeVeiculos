@@ -9,6 +9,14 @@ class ClienteDatabase():
         def __init__(self, db_provider = DatabaseManager()) -> None:
                 self.db = db_provider
 
+        def get_todosClientes(self):
+                query = """
+                        SELECT CPF, Nome_Completo 
+                        FROM Cliente 
+                        ORDER BY Nome_Completo ASC;
+                """
+                return self.db.execute_select_all(query)
+
         # Função para adicionar registros na tabela Cliente
         # telefones é um vetor de strings, uma vez que é atributo multivalorado
         # A função retorna true se a execução de ambos os comandos do SQL forem

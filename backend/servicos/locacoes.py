@@ -7,41 +7,35 @@ class LocacaoDatabase():
 
     def get_locacao(self, cpf: str = "", placa_veiculo: str = "", id_locacao: Optional[int] = None, data_retirada: str = ""):     
         query= """ 
-                SELECT CL.Nome_Completo, CL.CPF, L.CNH, CAT.Nome, C.Placa_Veiculo, 
-                L.DataHora_Retirada, L.DataHora_Devolucao_Prevista, L.DataHora_Devolucao_Efetiva
-                FROM Carro AS C, Cliente AS CL, Locacao AS L, Categoria AS CAT
+                SELECT 
+                CL.Nome_Completo, 
+                CL.CPF, 
+                C.Modelo, 
+                CAT.Nome, 
+                C.Placa_Veiculo, 
+                L.DataHora_Retirada, 
+                L.DataHora_Devolucao_Prevista, 
+                L.DataHora_Devolucao_Efetiva,
+                L.Valor_Locacao,
+                M.Valor_Multa
+                FROM Carro AS C, Cliente AS CL, Locacao AS L, Categoria AS CAT, Multa AS M
                 WHERE C.Categoria = CAT.ID_Categoria AND C.Placa_Veiculo = L.Placa_Veiculo
-                AND CL.CPF = L.CPF
+                AND CL.CPF = L.CPF AND M.ID_Locacao = L.ID_Locacao
                 """
 
-
         if cpf:
-            query += f" WHERE cl.cpf = '{cpf}'"
-
+            query += f" AND cl.cpf = '{cpf}'"
 
         if placa_veiculo:
-            if "WHERE" in query:
-                query+= f"AND c.placa_veiculo = '{placa_veiculo}'\n"
-            else:
-                query+= f"WHERE c.placa_veiculo = '{placa_veiculo}'\n"
+            query+= f"AND c.placa_veiculo = '{placa_veiculo}'\n"
 
 
         if id_locacao:
-            if "WHERE" in query:
-                query+= f"AND l.id_locacao = '{id_locacao}'\n"
-            else:
-                query+= f"WHERE l.id_locacao = '{id_locacao}'\n"
-
-        
+            query+= f"AND l.id_locacao = '{id_locacao}'\n"
 
         if data_retirada:
-            if "WHERE" in query:
-                query+= f"AND l.data_retirada = '{data_retirada}'\n"
-            else:
-                query+= f"WHERE l.data_retirada = '{data_retirada}'\n"
-
-      
-
+            query+= f"AND l.data_retirada = '{data_retirada}'\n"
+    
         return self.db.execute_select_all(query)
 
 
