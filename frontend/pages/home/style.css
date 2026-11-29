@@ -1,70 +1,47 @@
 .conteudo {
     display: flow-root;
-    min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
+    min-height: 100vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
 
-.header {
-  	position: relative;
-  	width: 100%;
-  	display: flex;
-  	align-items: center;
-  	gap: 218px;
-  	text-align: left;
-  	font-size: 32px;
-  	color: #000;
-  	font-family: Montserrat;
-}
-.car-top-view-parent {
-  	height: 85px;
-  	width: 253px;
-  	position: relative;
-}
-.car-top-view {
-  	position: absolute;
-  	top: 0px;
-  	left: 0px;
-  	width: 79px;
-  	height: 85px;
-  	object-fit: cover;
+.hero {
+    box-sizing: border-box;
+    min-height: 440px;
+    padding: 90px 12% 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    align-items: flex-start;
+    background:
+        linear-gradient(to right, rgba(103, 142, 188, 0.6), transparent 70%),
+        url("/frontend/images/hero.jpeg") center / cover no-repeat;
 }
 
-.alocar {
-  	position: absolute;
-  	top: 20px;
-  	left: 79px;
+.hero h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
 }
 
-.inicio-parent {
-  	width: 484px;
-  	display: flex;
-  	align-items: center;
-  	gap: 41px;
-  	font-size: 14px;
-}
-.inicio {
-  	width: 38px;
-  	position: relative;
-  	display: inline-block;
-  	flex-shrink: 0;
-}
-.localizao {
-  	position: relative;
-}
-.login-wrapper {
-  	height: 26px;
-  	width: 75px;
-  	background-color: #2f4156;
-  	display: flex;
-  	align-items: center;
-  	justify-content: center;
-  	padding: 3px 7px 0px 6px;
-  	box-sizing: border-box;
-  	font-size: 12px;
-  	color: #c8d9e6;
+.hero p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
 }
 
-.login {
-  	position: relative;
-  	font-weight: 600;
+.hero-botao {
+    padding: 10px 32px;
+    border-radius: 8px;
+    background: #2f4156;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.hero-botao:hover {
+    transform: scale(1.10);
+    background: white;
+    color: #2f4156;
 }
