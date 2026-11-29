@@ -4,6 +4,7 @@ from servicos.multas import MultasDataBase
 
 multas_blueprint = Blueprint("multa", __name__)
 
+# Exibir multas com filtro de ID da locacao
 @multas_blueprint.route("/multas", methods=["GET"])
 def get_multas():
     id_locacao = request.args.get("id_locacao")
@@ -11,6 +12,7 @@ def get_multas():
         id_locacao = int(id_locacao)
     return jsonify(MultasDataBase().get_multas(id_locacao)), 200
 
+# Criar multa
 @multas_blueprint.route("/multas", methods=["POST"])
 def post_multas():
     json = request.get_json()
@@ -21,12 +23,12 @@ def post_multas():
     MultasDataBase().registra_multa(valor_multa, status, id_locacao, data_hora)
     return jsonify("Inserir Multa")
 
-# Exibir informações das multas do cliente
+# Exibir informações das multas do cliente, por período 
 @multas_blueprint.route("/multas_cliente", methods=["GET"])
 def get_exibeMultasCliente():
-    cpf = request.args.get('cpf', '').strip()
-    datahora_inicio = request.args.get('datahora_inicio', '').strip()
-    datahora_fim = request.args.get('datahora_fim', '').strip()
+    cpf = request.args.get('cpf', '').strip() or None
+    datahora_inicio = request.args.get('datahora_inicio', '').strip() or None
+    datahora_fim = request.args.get('datahora_fim', '').strip() or None
 
     resultado = MultasDataBase().get_exibeMultasCliente(cpf, datahora_inicio, datahora_fim)
     return jsonify(resultado),200  

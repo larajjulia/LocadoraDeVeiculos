@@ -36,20 +36,28 @@
             Pendências e Multas
         </h2>
 
-        <form id="form-filtro-multas" class="filtro-cpf">
-            <select id="input-cpf">
+        <!-- FORMULÁRIO PARA FILTRAR AS MULTAS -->
+
+        <form id="form-filtro-multas" class="barra-filtros">
+            <div class="campo-filtro campo-cliente">
+                <label for="input-cpf">Cliente</label>
+                <select id="input-cpf">
                 <option value="">Todos os clientes...</option>
-            </select>
+                </select>
+            </div>
 
-            <input type="datetime-local" id="datahora-inicio" title="Data e hora inicial" />
-            <input type="datetime-local" id="datahora-fim" title="Data e hora final" />
+            <div class="campo-filtro">
+                <label for="datahora-inicio">Gerada a partir de</label>
+                <input type="datetime-local" id="datahora-inicio">
+            </div>
 
-            <button type="submit">Filtrar Multas</button>
-            </form>
+            <div class="campo-filtro">
+                <label for="datahora-fim">Até</label>
+                <input type="datetime-local" id="datahora-fim">
+            </div>
 
-            <section id="container-cards-multas" class="grid-cards">
-            <p>Selecione os filtros acima para visualizar as multas.</p>
-            </section>
+            <button type="submit" class="botao-filtrar">Filtrar Multas</button>
+        </form>
 
         <!-- CARDS COM MULTAS -->
             <section class="cards-multas">

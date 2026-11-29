@@ -61,7 +61,7 @@ async function buscarEMostrarMultas(event) {
   if (dataFim) params.append('datahora_fim', dataFim);
 
   try {
-    const resposta = await fetch(`${API_URL}/multas?${params.toString()}`);
+    const resposta = await fetch(`${API_URL}/multas_cliente?${params.toString()}`);
     const texto = await resposta.text();
 
     let multas;

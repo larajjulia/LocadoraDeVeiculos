@@ -267,3 +267,85 @@ main {
 #form-busca-cpf button:active {
   transform: scale(0.98);
 }
+
+/* Container em linha única */
+.barra-filtros {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap; /* Impede que os itens caiam para a linha de baixo */
+  align-items: flex-end; /* Alinha o botão na base dos inputs */
+  gap: 12px;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 18px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e9f2;
+  margin-bottom: 28px;
+  box-sizing: border-box;
+}
+
+/* Cada bloco (Label + Input) divide o espaço horizontal */
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0; /* Essencial para o input datetime-local não estourar a largura */
+}
+
+/* Dá um pouco mais de espaço horizontal para o select do cliente */
+.campo-filtro.campo-cliente {
+  flex: 1.5;
+}
+
+.campo-filtro label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+/* Inputs e Select ocupando 100% da sua coluna */
+.campo-filtro select,
+.campo-filtro input[type="datetime-local"] {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #1a202c;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.campo-filtro select:focus,
+.campo-filtro input[type="datetime-local"]:focus {
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Botão fixo na ponta direita */
+.botao-filtrar {
+  flex-shrink: 0; /* Impede que o botão seja esmagado */
+  height: 40px;
+  padding: 0 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #2F4156;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.botao-filtrar:hover {
+  background-color: #1d4ed8;
+}
