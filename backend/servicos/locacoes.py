@@ -13,6 +13,7 @@ class LocacaoDatabase():
                 C.Modelo, 
                 CAT.Nome, 
                 C.Placa_Veiculo, 
+                L.ID_Locacao,
                 L.DataHora_Retirada, 
                 L.DataHora_Devolucao_Prevista, 
                 L.DataHora_Devolucao_Efetiva,
