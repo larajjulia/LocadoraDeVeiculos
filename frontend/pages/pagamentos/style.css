@@ -2,13 +2,15 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
 }
 
 
 body {
   min-height: 100vh;
   display: flex;
+  font-family: "Montserrat", sans-serif;
+  min-height: 100vh;
   flex-direction: column;
   color: #ffffff;
   background: linear-gradient(
@@ -29,6 +31,7 @@ main.conteudo {
   max-width: 1200px;
   margin: 0 auto;
   padding: 36px 56px 90px;
+  font-family: "Montserrat", sans-serif;
 }
 
 
