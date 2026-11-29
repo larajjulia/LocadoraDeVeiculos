@@ -1,36 +1,61 @@
-.conteudo {
+body {
     display: flow-root;
-    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    min-height: 200vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
+}
+
+main {
+    flex: 1;
 }
 
 .hero {
     box-sizing: border-box;
-    min-height: 440px;
-    padding: 90px 12% 60px;
+    min-height: 500px;
+    padding: 64px 8%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; 
+    justify-content: center;
     align-items: flex-start;
+    gap: 38px;
     background:
-        linear-gradient(to right, rgba(103, 142, 188, 0.6), transparent 70%),
+        linear-gradient(to right, rgba(103, 142, 188, 0.80) 35%, transparent 70%),
         url("/frontend/images/hero.jpeg") center / cover no-repeat;
 }
 
 .hero h1 {
-    margin: 0;
-    font-size: 28px;
-    line-height: 1.2;
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #0b1220;
+}
+
+.hero h1 span {
+    color: #ffffff;
 }
 
 .hero p {
     margin: 0;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #4b5563;
+}
+
+#cat {
+    color: white;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .hero-botao {
-    padding: 10px 32px;
+    padding: 12px 32px;
+    border: 1px solid #2f4156;
     border-radius: 8px;
     background: #2f4156;
     color: white;
@@ -41,7 +66,44 @@
 }
 
 .hero-botao:hover {
-    transform: scale(1.10);
+    transform: scale(1.05);
     background: white;
     color: #2f4156;
+}
+
+.icones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.icones div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icones img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.icones span {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #000000;
+}
+
+.icones strong {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.pesquisa {
+    width: full;
+    height: 300px;
+    border: 3px solid #2f4156;
+    border-radius: 4px;
 }

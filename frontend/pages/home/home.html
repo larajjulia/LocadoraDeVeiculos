@@ -7,31 +7,60 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../index.css" />
     <link rel="stylesheet" href="/frontend/components/header.css">
-    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png?v=2" type="image/x-icon">
   </head>
   <body>
     <div id="header"></div>
 
-    <section class="hero">
-      <div>
-        <h1>Encontre seu carro<br />sob medida</h1> <br>
-        <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
-      </div>
+  <section class="hero">
+    <div>
+      <h1>Encontre Seu Carro<br />Sob <span>Medida</span></h1>
+      <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
+    </div>
+
+    <div class="hero-botoes">
       <a class="hero-botao" href="/frontend/pages/locacao/locacao.html">Alugue já</a>
-    </section>
+    </div>
+
+    <div class="icones">
+      <div>
+        <img src="/frontend/images/icones/car.png" alt="">
+        <span><strong>+10.000</strong>Carros disponíveis</span>
+      </div>
+      <div>
+        <img src="/frontend/images/icones/location.png" alt="">
+        <span><strong>Vendedor confiável</strong>Verificado e avaliado</span>
+      </div>
+      <div>
+        <img src="/frontend/images/icones/money.png" alt="">
+        <span><strong>Melhor preço</strong>Valores competitivos</span>
+      </div>
+    </div>
+  </section>
 
     <main class="conteudo">
-      
+      <div class="pesquisa">
+        <form action="" method="get">
+          <label for="">Categoria</label>
+          <label for="">Quilometragem</label>
+          <label for="">Valor da Locação</label>
+        </form>
+      </div>
 
     </main>
-    <footer>
-        <img class="vector-icon" alt="">
+    <footer id="footer">
     </footer>
     <script>
         fetch("../../components/header.html")
         .then((response) => response.text())
         .then((html) => {
             document.getElementById("header").innerHTML = html;
+        });
+        fetch("/frontend/components/footer.html")
+        .then((response) => response.text())
+        .then((html) => {
+            document.getElementById("footer").innerHTML = html;
         });
     </script>
   </body>

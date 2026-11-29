@@ -1,10 +1,16 @@
-.conteudo {
+body {
     display: flow-root;
-    min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
+    display: flex;
+    flex-direction: column;
+    min-height: 200vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
 
-/*.Bem-vindo{
+main {
+    flex: 1;
+}
+
+.Bem-vindo{
 position: absolute;
 top: 105px;
 left: 789px;

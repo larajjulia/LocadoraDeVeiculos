@@ -1,13 +1,13 @@
-.conteudo {
+body {
     display: flow-root;
-    min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
+    display: flex;
+    flex-direction: column;
+    min-height: 200vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
-    padding: 40px;
-    margin-left: 240px;
-    width: calc(100% - 240px);
-    min-height: 100vh;
-    padding: 40px;
-    box-sizing: border-box;
+}
+
+main {
+    flex: 1;
 }
 
 .secao {
