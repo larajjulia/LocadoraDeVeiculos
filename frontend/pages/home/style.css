@@ -151,11 +151,11 @@ main {
 .card-botao { padding: 6px 22px; border-radius: 4px; }
 
 .pesquisa input, .filtros input {
-    background: #678ebc;
+    background: #c8d9e6;
     border-radius: 4px;
     border: none;
     padding: 12px;
-    color: white;
+    color: #2f4156;
 }
 
 .pesquisa input:focus {
@@ -163,7 +163,7 @@ main {
 }
 
 .pesquisa input::placeholder {
-    color: white;
+    color: #2f4156;
 }
 
 .pesquisa label, .filtros label {
