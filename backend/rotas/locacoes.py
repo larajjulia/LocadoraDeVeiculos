@@ -49,8 +49,12 @@ def calcula_locacao():
 def get_valorPorCategoria():
    data_inicio =  request.args.get("data_inicio", "")
    data_fim =  request.args.get("data_fim", "")
-   linhas = LocacaoDatabase().get_valorPorCategoria(data_inicio, data_fim)
 
+   # Se vier apenas a data, ajusta o horário do fim do dia
+   if data_fim and len(data_fim) == 10:
+      data_fim = f"{data_fim} 23:59:59"
+
+   linhas = LocacaoDatabase().get_valorPorCategoria(data_inicio, data_fim)
    return jsonify(linhas),200
 
 
