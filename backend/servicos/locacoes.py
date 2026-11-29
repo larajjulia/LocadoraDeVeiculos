@@ -167,3 +167,10 @@ class LocacaoDatabase():
                             L.Valor_Locacao;
                     """
         return self.db.execute_statement(statement, (id_locacao,))
+
+    #adiciona id
+    def proximo_id_locacao(self):
+     resultado = self.db.execute_select_all(
+        "SELECT COALESCE(MAX(ID_Locacao), 0) + 1 AS id FROM Locacao"
+    )
+     return resultado[0]["id"]

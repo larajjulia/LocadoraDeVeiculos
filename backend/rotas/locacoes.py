@@ -21,26 +21,55 @@ def get_locacao():
    return jsonify(linhas),200
 
 # solicitar uma locação
+#@locacao_blueprint.route("/locacao_registrar", methods=["POST"])
+#def post_locacao():
+ #  json = request.get_json()
+  # cnh = json.get("cnh")
+   #data_retirada = json.get("data_retirada")
+   #data_devolucao_prevista = json.get("data_devolucao_prevista")
+   #data_devolucao_efetiva = json.get("data_devolucao_prevista") # temporariamente, a data efetiva é a prevista
+   #id_locacao = json.get("id_locacao")
+   #cpf = json.get("cpf")
+   #placa_veiculo = json.get("placa_veiculo")
+
+   # o valor da locação é calculada depois
+   #valor_locacao = 0
+   #valor_total = 0
+
+   #LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
+
+  # LocacaoDatabase().atualiza_estado(placa_veiculo)
+
+   #return jsonify("Nova locação registrada!"), 200
+
+
+
+
 @locacao_blueprint.route("/locacao_registrar", methods=["POST"])
 def post_locacao():
    json = request.get_json()
    cnh = json.get("cnh")
    data_retirada = json.get("data_retirada")
    data_devolucao_prevista = json.get("data_devolucao_prevista")
-   data_devolucao_efetiva = json.get("data_devolucao_prevista") # temporariamente, a data efetiva é a prevista
-   id_locacao = json.get("id_locacao")
+   data_devolucao_efetiva = json.get("data_devolucao_prevista")
    cpf = json.get("cpf")
    placa_veiculo = json.get("placa_veiculo")
 
-   # o valor da locação é calculada depois
    valor_locacao = 0
    valor_total = 0
 
-   LocacaoDatabase().registra_locacao(cnh, valor_locacao, valor_total, data_retirada, data_devolucao_prevista, data_devolucao_efetiva, id_locacao, cpf, placa_veiculo)
+   try:
+      db = LocacaoDatabase()
+      id_locacao = db.proximo_id_locacao()
 
-   LocacaoDatabase().atualiza_estado(placa_veiculo)
+      db.registra_locacao(cnh, valor_locacao, valor_total, data_retirada,
+                          data_devolucao_prevista, data_devolucao_efetiva,
+                          id_locacao, cpf, placa_veiculo)
+      db.atualiza_estado(placa_veiculo)
+   except Exception as e:
+      return jsonify({"erro": f"Não foi possível registrar a locação: {e}"}), 400
 
-   return jsonify("Nova locação registrada!"), 200
+   return jsonify({"mensagem": "Nova locação registrada!", "id_locacao": id_locacao}), 201
 
 # calcula o valor da locação solicitada
 @locacao_blueprint.route("/locacao_registrar/calcula_valor", methods=["POST"])
