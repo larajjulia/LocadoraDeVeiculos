@@ -1,0 +1,5 @@
+.conteudo {
+    display: flow-root;
+    min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
+    background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
+}
