@@ -16,11 +16,11 @@
         <!-- Menu Lateral -->
         <aside class="barra-lateral">
             <nav>
-                <a href="#secao1">Locações</a></li>
-                <a href="#secao2">Pagamentos</a></li>
+                <a href="/frontend/pages/clientes/clientes.html">Locações</a></li>
+                <a href="/frontend/pages/clientes/pagamento.html">Pagamentos</a></li>
                 <a href="#secao3">Avisos</a></li>
                 <a href="#secao4">Configurações</a></li>
-                <a href="#secao5">Sair</a></li>
+                <a href="/frontend/pages/home/home.html#main">Sair</a></li>
             </nav>
         </aside>
 
@@ -32,131 +32,47 @@
         </div>
 
         <h2 class="secao">
-            Pendências e Multas
+            Minhas reservas
         </h2>
 
-        <!-- Cards com multas -->
-            <section class="cards-multas">
-                
-                <!-- Card 1 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
+        <table class="tabela-dados">
+            <!-- Cabeçalho da tabela -->
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Modelo</th>
+                    <th>Data de Retirada</th>
+                    <th>Data de Devolução</th>
+                    <th>Multas</th>
+                </tr>
+            </thead>
 
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
+            <!-- Corpo com as linhas de dados -->
+            <tbody>
+                <tr>
+                    <td>1042</td>
+                    <td>Ford Mustang</td>
+                    <td>01/02/2026</td>
+                    <td>04/02/2026</td>
+                    <td>Avaria</td>
+                </tr>
+                <tr>
+                    <td>1042</td>
+                    <td>Ford Mustang</td>
+                    <td>01/02/2026</td>
+                    <td>04/02/2026</td>
+                    <td>Avaria</td>
+                </tr>
+                <tr>
+                    <td>1042</td>
+                    <td>Ford Mustang</td>
+                    <td>01/02/2026</td>
+                    <td>04/02/2026</td>
+                    <td>Avaria</td>
+                </tr>
+            </tbody>
+        </table>
 
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Card 2 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
-
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
-
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Card 3 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
-
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
-
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
-            </section>
-
-            <h2 class="secao">
-                Histórico
-            </h2>
 
     </main>
     <script>

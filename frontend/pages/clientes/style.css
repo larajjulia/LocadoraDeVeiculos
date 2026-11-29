@@ -164,3 +164,33 @@
 .barra-lateral a:hover {
     color: #cf9032;
 }
+
+.tabela-dados {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tabela-dados th,
+.tabela-dados td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.tabela-dados thead {
+    background-color: #f4f6f9;
+    color: #222222;
+    font-weight: bold;
+}
+
+.tabela-dados tbody tr:hover {
+    background-color: #f9fbfd;
+}
+
+.tabela-dados tbody tr:last-child td {
+    border-bottom: none;
+}
