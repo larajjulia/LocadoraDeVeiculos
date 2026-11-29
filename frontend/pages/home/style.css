@@ -1,6 +1,6 @@
 .conteudo {
     display: flow-root;
-    min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
+    min-height: 100vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
 
@@ -10,7 +10,7 @@
     padding: 90px 12% 60px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* texto em cima, botão embaixo */
+    justify-content: space-between; 
     align-items: flex-start;
     background:
         linear-gradient(to right, rgba(103, 142, 188, 0.6), transparent 70%),
