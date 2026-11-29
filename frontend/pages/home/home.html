@@ -1,4 +1,4 @@
-<!doctype html>
+<!Doctype html>
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
@@ -6,30 +6,33 @@
     <title>Home</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../index.css" />
+    <link rel="stylesheet" href="/frontend/components/header.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
   </head>
   <body>
-    <main class="conteudo">
-      <div class="header">
-        <div class="car-top-view-parent">
-          <img class="car-top-view" alt="" />
+    <div id="header"></div>
 
-          <div class="alocar">ALOCAR</div>
-        </div>
-        <div class="inicio-parent">
-          <div class="inicio">Inicio</div>
-          <div class="localizao">Localização</div>
-          <div class="localizao">Alugue seu carro</div>
-          <div class="localizao">Sobre nós</div>
-        </div>
-        <div class="login-wrapper">
-          <div class="login">Login</div>
-        </div>
+    <section class="hero">
+      <div>
+        <h1>Encontre seu carro<br />sob medida</h1> <br>
+        <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
       </div>
+      <a class="hero-botao" href="/frontend/pages/locacao/locacao.html">Alugue já</a>
+    </section>
 
+    <main class="conteudo">
+      
 
     </main>
     <footer>
         <img class="vector-icon" alt="">
     </footer>
+    <script>
+        fetch("../../components/header.html")
+        .then((response) => response.text())
+        .then((html) => {
+            document.getElementById("header").innerHTML = html;
+        });
+    </script>
   </body>
 </html>

@@ -4,10 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cliente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="/frontend/components/header.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
 </head>
 <body>
+    <div id="header"></div>
     <main class="conteudo">
         
     </main>
+    <script>
+      fetch("../../components/header.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("header").innerHTML = html;
+      });
+    </script>
 </body>
 </html>
