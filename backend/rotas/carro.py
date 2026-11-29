@@ -56,3 +56,9 @@ def get_historico():
 
     return jsonify(CarrosDoDatabase().get_historico(placa, meses)), 200
 
+#RF09
+@carros_blueprint.route("/carros/taxa-de-utilizacao-da-frota", methods=["GET"])
+def get_taxaDeUtilizacao():
+    categoria = request.args.get("categoria", "")
+
+    return jsonify()

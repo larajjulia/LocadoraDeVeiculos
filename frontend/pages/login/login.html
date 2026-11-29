@@ -9,8 +9,45 @@
   </head>
   <body>
     <main class="conteudo">
-        <p>Hello, world!</p>
+
+    <button class="fechar" type="button" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9 9l6 6M15 9l-6 6"/>
+      </svg>
+    </button>
+
+    <!-- Coluna esquerda: imagem (defina em style.css: background-image) -->
+    <div class="ilustracao"></div>
+
+    <!-- Coluna direita: formulário -->
+    <form class="formulario">
+      <h1>Bem-vind@ de volta!</h1>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+
+      <label for="senha">Senha:</label><br>
+      <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+
+     <br> <a href="frontend\pages\cadastro\cadatro.html" class="cadastro">Não tenho cadastro</a>
+    </form>
+
+    <!-- Onda por cima, no rodapé -->
+    <svg class="onda" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2b3b57"/>
+          <stop offset="1" stop-color="#6f94c4"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#grad)"
+            d="M0 400 L0 300 C150 120 250 95 330 97 C480 100 600 285 760 280 C1000 272 1250 120 1440 10 L1440 400 Z"/>
+    </svg>
+
     </main>
     <footer></footer>
   </body>
 </html>
+
+

@@ -151,3 +151,6 @@ class CarrosDoDatabase():
             historico.append({"situacao": "Disponível", "inicio": marcador, "fim": agora})
 
         return historico
+
+
+         
