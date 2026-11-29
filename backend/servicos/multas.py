@@ -77,12 +77,13 @@ class MultasDataBase():
           
         return self.db.execute_select_all(query,params)
 
-    def get_exibeMultasCliente(self, cpf: str = "", datahora_inicio: str = "", datahora_fim: str = ""):
+    def get_exibeMultasCliente(self, cpf: str = "", categoria: str = "", datahora_inicio: str = "", datahora_fim: str = ""):
 
         query = """
                 SELECT 
                     CL.Nome_Completo,
                     CL.CPF,
+                    CAT.Nome,
                     L.ID_Locacao,
                     M.Data_Hora,
                     M.Valor_Multa,
@@ -96,6 +97,8 @@ class MultasDataBase():
                 FROM Multa AS M
                 JOIN Locacao AS L ON M.ID_Locacao = L.ID_Locacao
                 JOIN Cliente AS CL ON L.CPF = CL.CPF
+                JOIN Carro AS C ON C.Placa_Veiculo = L.Placa_Veiculo
+                JOIN Categoria AS CAT ON C.Categoria = CAT.ID_Categoria
                 LEFT JOIN Multa_Atraso_Devolucao AS MD 
                     ON M.ID_Locacao = MD.ID_Locacao AND M.Data_Hora = MD.Data_Hora
                 LEFT JOIN Multa_Avaria AS MA 
@@ -108,6 +111,10 @@ class MultasDataBase():
         if cpf:
             query += " AND CL.CPF = %s"
             params.append(cpf)
+
+        if categoria:
+                    query += " AND CAT.Nome = %s"
+                    params.append(categoria)
         
         return self.db.execute_select_all(query, params)
     
