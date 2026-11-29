@@ -7,25 +7,71 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../index.css" />
     <link rel="stylesheet" href="/frontend/components/header.css">
-    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png?v=2" type="image/x-icon">
   </head>
   <body>
     <div id="header"></div>
 
-    <section class="hero">
-      <div>
-        <h1>Encontre seu carro<br />sob medida</h1> <br>
-        <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
-      </div>
+  <section class="hero">
+    <div>
+      <h1>Encontre Seu Carro<br />Sob <span>Medida</span></h1>
+      <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
+    </div>
+
+    <div class="hero-botoes">
       <a class="hero-botao" href="/frontend/pages/locacao/locacao.html">Alugue já</a>
-    </section>
+    </div>
+
+    <div class="icones">
+      <div>
+        <img src="/frontend/images/icones/car.png" alt="">
+        <span><strong>+10.000</strong>Carros disponíveis</span>
+      </div>
+      <div>
+        <img src="/frontend/images/icones/location.png" alt="">
+        <span><strong>Vendedor confiável</strong>Verificado e avaliado</span>
+      </div>
+      <div>
+        <img src="/frontend/images/icones/money.png" alt="">
+        <span><strong>Melhor preço</strong>Valores competitivos</span>
+      </div>
+    </div>
+  </section>
 
     <main class="conteudo">
-      
+      <form id="form-busca" class="pesquisa">
+        <input name="modelo" list="modelos" placeholder="Pesquisar" required />
+        <datalist id="modelos">
+          <option value="Jeep Compass"></option>
+          <option value="Ford Mustang"></option>
+        </datalist>
 
+        <div class="filtros">
+          <label>Retirada <input type="datetime-local" name="retirada" required /></label>
+          <label>Devolução <input type="datetime-local" name="devolucao" required /></label>
+          <button type="submit" class="hero-botao">Buscar</button>
+        </div>
+      </form>
+
+      <section class="carros">
+        <h2>Carros disponíveis</h2>
+        <p id="mensagem"></p>
+        <div id="lista-carros"></div>
+      </section>
+
+      <template id="card-carro">
+        <article class="card">
+          <img src="/frontend/images/carro.png" alt="" />
+          <h3 class="card-modelo"></h3>
+          <strong class="card-preco"></strong>
+          <a href="/frontend/pages/locacao/locacao.html">
+            <button type="button" class="hero-botao">Alugar</button>
+          </a>
+        </article>
+      </template>
     </main>
-    <footer>
-        <img class="vector-icon" alt="">
+    <footer id="footer">
     </footer>
     <script>
         fetch("../../components/header.html")
@@ -33,6 +79,12 @@
         .then((html) => {
             document.getElementById("header").innerHTML = html;
         });
+        fetch("/frontend/components/footer.html")
+        .then((response) => response.text())
+        .then((html) => {
+            document.getElementById("footer").innerHTML = html;
+        });
     </script>
+    <script src="/frontend/pages/home/home.js"></script>
   </body>
 </html>

@@ -7,18 +7,26 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../index.css">
     <link rel="stylesheet" href="/frontend/components/header.css">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
     <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
 </head>
 <body>
     <div id="header"></div>
+
     <main class="conteudo">
         
     </main>
+    <div id="footer"></div>
     <script>
       fetch("/frontend/components/header.html")
       .then((response) => response.text())
       .then((html) => {
           document.getElementById("header").innerHTML = html;
+      });
+      fetch("/frontend/components/footer.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("footer").innerHTML = html;
       });
     </script>
 </body>

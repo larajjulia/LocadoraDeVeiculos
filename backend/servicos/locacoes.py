@@ -68,18 +68,21 @@ class LocacaoDatabase():
         return self.db.execute_statement(statement)
 
     def get_valorPorCategoria(self, data_inicio: str = "", data_fim: str = ""):
-        query = f"""
+        inicio = data_inicio if data_inicio else None
+        fim = data_fim if data_fim else None
+        query = """
                 SELECT CAT.Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
                 FROM Carro AS C, Locacao AS L, Categoria AS CAT
                 WHERE C.Placa_Veiculo = L.Placa_Veiculo 
                 AND C.Categoria = CAT.ID_Categoria
-                    AND L.DataHora_Retirada BETWEEN '{data_inicio}' AND '{data_fim}'
+                    AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada >= %s::TIMESTAMP)
+                    AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada <= %s::TIMESTAMP)
                 GROUP BY CAT.Nome
                 ORDER BY Valor_Locacao_Total DESC;
 
                 """
-        
-        return self.db.execute_select_all(query)
+        params = (inicio, inicio, fim, fim)
+        return self.db.execute_select_all(query, params)
 
 
     def get_valorPorCliente(self, data_inicio: str = "", data_fim: str = ""):
@@ -148,6 +151,7 @@ class LocacaoDatabase():
                     return 0
 
                 return float(total)
+    
     def calcula_locacao (self, id_locacao: str = ""):
         statement = f"""
                     UPDATE Locacao AS L
@@ -158,7 +162,7 @@ class LocacaoDatabase():
                         FROM Carro AS C
                         JOIN Categoria AS CAT ON C.Categoria = CAT.ID_categoria
                         WHERE L.Placa_Veiculo = C.Placa_Veiculo
-                        AND L.ID_Locacao = %s
+                        AND L.ID_Locacao = {id_locacao}
                         RETURNING 
                             L.ID_Locacao,
                             C.Placa_Veiculo,
