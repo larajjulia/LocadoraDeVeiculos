@@ -40,14 +40,36 @@
   </section>
 
     <main class="conteudo">
-      <div class="pesquisa">
-        <form action="" method="get">
-          <label for="">Categoria</label>
-          <label for="">Quilometragem</label>
-          <label for="">Valor da Locação</label>
-        </form>
-      </div>
+      <form id="form-busca" class="pesquisa">
+        <input name="modelo" list="modelos" placeholder="Pesquisar" required />
+        <datalist id="modelos">
+          <option value="Jeep Compass"></option>
+          <option value="Ford Mustang"></option>
+        </datalist>
 
+        <div class="filtros">
+          <label>Retirada <input type="datetime-local" name="retirada" required /></label>
+          <label>Devolução <input type="datetime-local" name="devolucao" required /></label>
+          <button type="submit" class="hero-botao">Buscar</button>
+        </div>
+      </form>
+
+      <section class="carros">
+        <h2>Carros disponíveis</h2>
+        <p id="mensagem"></p>
+        <div id="lista-carros"></div>
+      </section>
+
+      <template id="card-carro">
+        <article class="card">
+          <img src="/frontend/images/carro.png" alt="" />
+          <h3 class="card-modelo"></h3>
+          <strong class="card-preco"></strong>
+          <a href="/frontend/pages/locacao/locacao.html">
+            <button type="button" class="hero-botao">Alugar</button>
+          </a>
+        </article>
+      </template>
     </main>
     <footer id="footer">
     </footer>
@@ -63,5 +85,6 @@
             document.getElementById("footer").innerHTML = html;
         });
     </script>
+    <script src="/frontend/pages/home/home.js"></script>
   </body>
 </html>
