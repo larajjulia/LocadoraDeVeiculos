@@ -3,3 +3,45 @@
     min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
+
+.hero {
+    box-sizing: border-box;
+    min-height: 440px;
+    padding: 90px 12% 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* texto em cima, botão embaixo */
+    align-items: flex-start;
+    background:
+        linear-gradient(to right, rgba(103, 142, 188, 0.6), transparent 70%),
+        url("/frontend/images/hero.jpeg") center / cover no-repeat;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.hero-botao {
+    padding: 10px 32px;
+    border-radius: 8px;
+    background: #2f4156;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.hero-botao:hover {
+    transform: scale(1.10);
+    background: white;
+    color: #2f4156;
+}
