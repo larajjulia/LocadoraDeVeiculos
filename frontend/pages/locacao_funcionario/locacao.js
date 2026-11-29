@@ -1,6 +1,6 @@
 
 
-const API_URL = "http://localhost:8000"; // ajuste para a porta do seu Flask
+const API_URL = "http://localhost:8000"; 
 
 // ------------------------- utilitários -------------------------
 
