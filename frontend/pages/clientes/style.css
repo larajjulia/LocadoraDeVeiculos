@@ -2,4 +2,165 @@
     display: flow-root;
     min-height: 100vh; /* só para testar enquanto há pouco conteúdo */
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
+    padding: 40px;
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    min-height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.secao {
+    font-size: 1.50rem;
+    color: #ffffff;
+    margin-top: 60px;
+    margin-bottom: 20px;
+}
+
+/* Para alinhar a foto do usuário com o nome */
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+/* Imagem circular */
+.perfil-usuario .user-photo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    flex-shrink: 0;
+}
+
+/* Nome do usuário */
+.perfil-usuario .nome-usuario {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.cards-multas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 160px; 
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-conteudo p {
+    margin: 0 0 20px 0;
+    color: #555;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.card-dados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin: 12px 0 20px 0;
+}
+
+.dado-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0px;
+    font-size: 0.9rem;
+}
+
+.dado-item.linha-inteira {
+    grid-column: 1 / -1;
+}
+
+.dado-item .rotulo {
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+}
+
+.dado-item .valor {
+    color: #555;
+    word-break: break-word;
+}
+
+.card .botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background-color: #2F4156;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.card .botao .icone-botao {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.card .botao:hover {
+    background-color: #0056b3;
+}
+
+.barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    padding: 30px 20px;
+    background-color: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+.barra-lateral ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.barra-lateral a {
+    text-decoration: none;
+    color: #329acf;
+    display: block; 
+    padding: 10px 15px; 
+}
+
+.barra-lateral a:hover {
+    color: #cf9032;
 }

@@ -148,6 +148,7 @@ class LocacaoDatabase():
                     return 0
 
                 return float(total)
+    
     def calcula_locacao (self, id_locacao: str = ""):
         statement = f"""
                     UPDATE Locacao AS L
@@ -158,7 +159,7 @@ class LocacaoDatabase():
                         FROM Carro AS C
                         JOIN Categoria AS CAT ON C.Categoria = CAT.ID_categoria
                         WHERE L.Placa_Veiculo = C.Placa_Veiculo
-                        AND L.ID_Locacao = %s
+                        AND L.ID_Locacao = {id_locacao}
                         RETURNING 
                             L.ID_Locacao,
                             C.Placa_Veiculo,
