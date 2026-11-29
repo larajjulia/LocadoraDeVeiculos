@@ -101,7 +101,7 @@ form.addEventListener("submit", async (e) => {
     const resultado = await resp.json();
 
     if (resp.ok) {
-      window.location.replace("/frontend/pages/login/login.html");
+      window.location.replace("/frontend/pages/clientes/clientes.html");
     } else {
       alert(resultado.erro);
     }
@@ -111,5 +111,5 @@ form.addEventListener("submit", async (e) => {
 });
 
 document.querySelector(".fechar").addEventListener("click", () => {
-  window.location.href = "/frontend/index.html";
+  window.location.href = "/frontend/pages/home/home.html";
 });
