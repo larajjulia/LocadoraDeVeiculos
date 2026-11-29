@@ -83,6 +83,7 @@ document.getElementById('form-busca-cpf').addEventListener('submit', async (even
     reservas.forEach((itemOriginal) => {
       const r = normalizar(itemOriginal);
 
+      const id = r.id_locacao ?? r[0] ?? '-';
       const modelo = r.modelo ?? r[0] ?? '-';
       const categoria = r.categoria ?? r.nome ?? r[4] ?? '-';
       const placa = r.placa_veiculo ?? r[5] ?? '-';
@@ -96,6 +97,7 @@ document.getElementById('form-busca-cpf').addEventListener('submit', async (even
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
+        <td>${id}</td>
         <td>${modelo}</td>
         <td>${categoria}</td>
         <td>${placa}</td>
