@@ -211,3 +211,59 @@ main {
 .tabela-dados tbody tr:last-child td {
     border-bottom: none;
 }
+
+/* FORMULÁRIO DE BUSCA */
+.filtro-cpf,
+#form-busca-cpf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+#form-busca-cpf select,
+#form-busca-cpf input {
+  flex: 1;
+  min-width: 240px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#form-busca-cpf select:focus,
+#form-busca-cpf input:focus {
+  background-color: #ffffff;
+  border-color: #2F4156;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+#form-busca-cpf button {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2F4156;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#form-busca-cpf button:hover {
+  background-color: #1d4ed8;
+}
+
+#form-busca-cpf button:active {
+  transform: scale(0.98);
+}

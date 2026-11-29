@@ -12,21 +12,80 @@
 </head>
 <body>
     <div id="header"></div>
-    <main class="conteudo">
 
+    <main class="conteudo">
+        <button class="fechar" type="button" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9 9l6 6M15 9l-6 6"/>
+            </svg>
+        </button>
+
+        <form class="formulario">
+            <h1>Cadastre-se</h1>
+
+            <div class="campos-grid">
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="text" id="telefone" name="telefone" required>
+                </div>
+
+                <div class="campo campo-vazio" aria-hidden="true"></div>
+
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="campo campo-senha">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" autocomplete="new-password" required>
+                </div>
+            </div>
+
+            <div class="acoes">
+                <button class="finalizar-cadastro-wrapper" type="submit">Finalizar cadastro</button>
+            </div>
+        </form>
+
+        <svg class="onda" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#2b3b57"/>
+                    <stop offset="1" stop-color="#6f94c4"/>
+                </linearGradient>
+            </defs>
+            <path fill="url(#grad)"
+                  d="M0 400 L0 300 C150 120 250 95 330 97 C480 100 600 285 760 280 C1000 272 1250 120 1440 10 L1440 400 Z"/>
+        </svg>
     </main>
-    <footer id="footer"></footer>
+
+    <footer></footer>
     <script>
-      fetch("../../components/header.html")
-      .then((response) => response.text())
-      .then((html) => {
-          document.getElementById("header").innerHTML = html;
-      });
-      fetch("/frontend/components/footer.html")
-      .then((response) => response.text())
-      .then((html) => {
-          document.getElementById("footer").innerHTML = html;
+        fetch("../../components/header.html")
+            .then((response) => response.text())
+            .then((html) => {
+                document.getElementById("header").innerHTML = html;
+            });
+        fetch("/frontend/components/footer.html")
+            .then((response) => response.text())
+            .then((html) => {
+            document.getElementById("footer").innerHTML = html;
       });
     </script>
+
+    <script src="cadastro.js"></script>
 </body>
 </html>
+
+  

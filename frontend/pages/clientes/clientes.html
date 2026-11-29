@@ -32,6 +32,15 @@
             <span class="nome-usuario">Seu Nome</span>
         </div>
 
+        <!-- FORMULÁRIO PARA BUSCAR POR CLIENTE -->
+
+        <form id="form-busca-cpf" class="filtro-cpf">
+            <select id="input-cpf" required>
+                <option value="">Carregando clientes...</option>
+            </select>
+            <button type="submit">Buscar Reservas</button>
+        </form>
+
         <!-- SEÇÃO - MINHAS RESERVAS -->
 
         <h2 class="secao">
@@ -44,42 +53,28 @@
             <!-- Cabeçalho da tabela -->
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Modelo</th>
+                    <th>Categoria</th>
+                    <th>Placa Veículo</th>
                     <th>Data de Retirada</th>
-                    <th>Data de Devolução</th>
-                    <th>Multas</th>
+                    <th>Data de Devolução Prevista</th>
+                    <th>Data de Devolução Efetiva</th>
+                    <th>Valor da Locação</th>
+                    <th>Valor total das multas</th>
                 </tr>
             </thead>
 
             <!-- Corpo com as linhas de dados -->
-            <tbody>
-                <tr>
-                    <td>1042</td>
-                    <td>Ford Mustang</td>
-                    <td>01/02/2026</td>
-                    <td>04/02/2026</td>
-                    <td>Avaria</td>
-                </tr>
-                <tr>
-                    <td>1042</td>
-                    <td>Ford Mustang</td>
-                    <td>01/02/2026</td>
-                    <td>04/02/2026</td>
-                    <td>Avaria</td>
-                </tr>
-                <tr>
-                    <td>1042</td>
-                    <td>Ford Mustang</td>
-                    <td>01/02/2026</td>
-                    <td>04/02/2026</td>
-                    <td>Avaria</td>
-                </tr>
+            <tbody class="corpo-tabela-reservas">
+                
             </tbody>
         </table>
 
 
     </main>
+
+    <script src="reservas.js"></script>
+
     <footer id="footer"></footer>
     <script>
       fetch("../../components/header.html")

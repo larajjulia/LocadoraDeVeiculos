@@ -4,14 +4,20 @@ from servicos.locacoes import LocacaoDatabase
 locacao_blueprint = Blueprint("locacao", __name__)
 
 
-@locacao_blueprint.route("/locacao", methods=["GET"])
+@locacao_blueprint.route("/minhas-reservas", methods=["GET"])
 def get_locacao():
-   cpf =  request.args.get("cpf", "")
+   #cpf =  request.args.get("cpf", "")
+
+   cpf = request.args.get('cpf', '').strip()
+
+   if not cpf:
+      return jsonify({'erro': 'CPF do cliente não informado.'}), 400
+
    placa_veiculo = request.args.get("placa_veiculo", "")
    id_locacao = request.args.get("id_locacao", "")
    data_retirada = request.args.get("data_retirada", "")
-   linhas = LocacaoDatabase().get_locacao(cpf, placa_veiculo, id_locacao, data_retirada)
 
+   linhas = LocacaoDatabase().get_locacao(cpf, placa_veiculo, id_locacao, data_retirada)
    return jsonify(linhas),200
 
 # solicitar uma locação
