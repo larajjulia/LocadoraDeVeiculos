@@ -1,6 +1,7 @@
 from flask import Blueprint
 from flask import jsonify, request
-from datetime import date
+from datetime import datetime, timedelta
+
 
 from servicos.categoria import CategoriaDatabase
 
@@ -25,21 +26,28 @@ def post_categoria():
 
 @categoria_blueprint.route("/categoria/taxa_de_utilizacao", methods=["GET"])
 def get_categoria_taxadeutilizacao():
-    id_categoria = request.args.get("id_categoria", "")
-    dataI = request.args.get("dataI", "")
-    dataF = request.args.get("dataF", "")
+    data_inicio = request.args.get("data_inicio")
+    data_fim = request.args.get("data_fim")
+    id_categoria = request.args.get("id_categoria", type=int)
 
-    if not id_categoria or not dataI or not dataF:
-        return jsonify({"Informe id_categoria, dataI e dataF."}), 400
+    if not data_inicio or not data_fim:
+        return jsonify({"erro": "Informe data_inicio e data_fim (AAAA-MM-DD)"}), 400
 
     try:
-        dataI = date.fromisoformat(dataI)
-        dataF = date.fromisoformat(dataF)
+        dataI = datetime.strptime(data_inicio, "%Y-%m-%d")
+        # +1 dia para incluir o último dia selecionado
+        dataF = datetime.strptime(data_fim, "%Y-%m-%d") + timedelta(days=1)
     except ValueError:
-        return jsonify({"erro": "Datas devem estar no formato AAAA-MM-DD."}), 400
+        return jsonify({"erro": "Formato de data inválido, use AAAA-MM-DD"}), 400
 
     if dataF <= dataI:
-        return jsonify({"erro": " A data final deve ser maior que a data de início."}), 400
+        return jsonify({"erro": "data_fim deve ser maior ou igual a data_inicio"}), 400
 
-    resultado = CategoriaDatabase().get_categoria_taxadeutilizacao(id_categoria, dataI, dataF)
-    return jsonify(resultado), 200
+    if id_categoria:
+        # veículos de uma categoria, do mais locado ao mais ocioso
+        dados = CategoriaDatabase.get_categoria_taxadeutilizacao(id_categoria, dataI, dataF)
+    else:
+        # taxa de utilização de todas as categorias
+        dados = CategoriaDatabase.get_taxa_por_categoria(dataI, dataF)
+
+    return jsonify(dados), 200
