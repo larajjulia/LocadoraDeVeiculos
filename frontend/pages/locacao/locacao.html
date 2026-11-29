@@ -14,8 +14,136 @@
     <div id="header"></div>
 
     <main class="conteudo">
+
+        <!-- MENU LATERAL -->
+        <aside class="barra-lateral">
+            <nav>
+                <a href="#secao1">Dashboard</a>
+                <a href="/frontend/pages/locacao/locacao.html" class="ativo">Locações</a>
+                <a href="#secao3">Pagamentos</a>
+                <a href="#secao4">Frotas</a>
+                <a href="#secao4">Configurações</a>
+                <a href="/frontend/pages/home/home.html#main">Sair</a>
+            </nav>
+        </aside>
+
+        <div class="perfil-usuario">
+            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
+            <span class="nome-usuario">Seu Nome</span>
+            <span class="cargo">Cargo</span>
+        </div>
+
+        <section class="area-locacoes">
+            <h1>Locações</h1>
+
+            <!-- PESQUISAR POR LOCAÇÃO -->
+            <h2 class="pesquisaporLocacao">Pesquisar por Locação</h2>
+            <form class="box-card card-pesquisa">
+                <div class="campo-linha">
+                    <label for="pesq-id">ID</label>
+                    <input type="text" id="pesq-id" name="pesq-id">
+                </div>
+                <div class="campo-linha">
+                    <label for="pesq-data-locacao">Data de Locação</label>
+                    <input type="text" id="pesq-data-locacao" name="pesq-data-locacao">
+                </div>
+                <div class="campo-linha">
+                    <label for="pesq-cpf">CPF</label>
+                    <input type="text" id="pesq-cpf" name="pesq-cpf">
+                </div>
+
+            <div class="bloco-carro">
+                <div class="campo-linha campo-com-lupa">
+                    <label for="pesq-carro">Carro</label>
+                    <input type="text" id="pesq-carro" name="pesq-carro">
+                </div>
+                <button type="submit" class="btn-lupa" aria-label="Pesquisar">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="7"/>
+                      <path d="M20 20l-3.5-3.5"/>
+                   </svg>
+                </button>
+            </div>
+            </form>
         
+            <!-- ADICIONAR LOCAÇÃO -->
+            <h2 class="adicionarLocacao">Adicionar Locação</h2>
+            <form class="box-card card-adicionar-locacao">
+                <div class="campo-linha">
+                    <label for="loc-cpf">CPF</label>
+                    <input type="text" id="loc-cpf" name="loc-cpf">
+                </div>
+                <div class="campo-linha">
+                    <label for="loc-cnh">CNH</label>
+                    <input type="text" id="loc-cnh" name="loc-cnh">
+                </div>
+
+                <div class="campo-linha">
+                    <label for="loc-placa">Placa de veículo</label>
+                    <input type="text" id="loc-placa" name="loc-placa">
+                </div>
+                <div class="campo-linha">
+                    <label for="loc-km">Quilometragem</label>
+                    <input type="text" id="loc-km" name="loc-km">
+                </div>
+
+                <div class="campo-linha">
+                    <label for="loc-hora">Hora da Locação</label>
+                    <input type="text" id="loc-hora" name="loc-hora">
+                </div>
+                <div class="campo-linha">
+                    <label for="loc-data-est">Data de Estimada</label>
+                    <input type="text" id="loc-data-est" name="loc-data-est">
+                </div>
+
+                <div class="campo-linha">
+                    <label for="loc-data-dev">Data de Devolução</label>
+                    <input type="text" id="loc-data-dev" name="loc-data-dev">
+                </div>
+                <div class="campo-linha">
+                    <label for="loc-data-efet">Data Devolução Efetiva</label>
+                    <input type="text" id="loc-data-efet" name="loc-data-efet">
+                </div>
+
+                <div class="rodape-card">
+                    <button type="submit" class="btn-adicionar">Adicionar</button>
+                </div>
+            </form>
+
+            <!-- ADICIONAR MULTA -->
+            <h2 class="adicionarmulta">Adicionar Multa</h2>
+            <form class="box-card card-adicionar-multa">
+                <div class="campo-linha">
+                    <label for="multa-id-loc">ID Locação</label>
+                    <input type="text" id="multa-id-loc" name="multa-id-loc">
+                </div>
+                <div class="campo-vazio"></div>
+
+                <div class="campo-linha">
+                    <label for="multa-hora">Hora da Locação</label>
+                    <input type="text" id="multa-hora" name="multa-hora">
+                </div>
+                <div class="campo-linha">
+                    <label for="multa-data">Data</label>
+                    <input type="text" id="multa-data" name="multa-data">
+                </div>
+
+                <div class="campo-linha">
+                    <label for="multa-tipo">Tipo</label>
+                    <input type="text" id="multa-tipo" name="multa-tipo">
+                </div>
+                <div class="campo-linha">
+                    <label for="multa-avaria">Grau de avaria</label>
+                    <input type="text" id="multa-avaria" name="multa-avaria">
+                </div>
+
+                <div class="rodape-card">
+                    <button type="submit" class="btn-adicionar">Adicionar</button>
+                </div>
+            </form>
+        </section>
     </main>
+
     <div id="footer"></div>
     <script>
       fetch("/frontend/components/header.html")

@@ -1,11 +1,253 @@
-body {
+/*body {
     display: flow-root;
     display: flex;
     flex-direction: column;
     min-height: 200vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
-}
+}*/
 
 main {
     flex: 1;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: #1c1c1c;
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #eef2f6 0%,
+        #8fa9c7 14%,
+        #5b7ba3 35%,
+        #446186 68%,
+        #324a68 100%
+    );
+}
+
+
+.conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 48px 100px;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 720px);
+    grid-template-areas:
+        "perfil perfil"
+        "menu   locacoes";
+    column-gap: 48px;
+    row-gap: 28px;
+    align-items: start;
+    justify-content: start;
+}
+
+
+.perfil-usuario {
+    grid-area: perfil;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-self: start;
+}
+
+.user-photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #d9d9d9;
+}
+
+.nome-usuario {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1c1c1c;
+}
+
+.cargo {
+    display: block;
+    font-size: 0.7rem;
+    color: #3a4654;
+    margin-top: 2px;
+}
+
+
+.barra-lateral {
+    grid-area: menu;
+    justify-self: start;
+    width: 100%;
+    position: sticky;
+    top:32px;
+    z-index:2
+}
+
+.barra-lateral nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 6px;
+}
+
+.barra-lateral a {
+    text-decoration: none;
+    color: #f2f5f9;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.barra-lateral a:hover,
+.barra-lateral a.ativo {
+    opacity: 0.75;
+    font-weight: 600;
+}
+
+
+.area-locacoes {
+    grid-area: locacoes;
+    width: 100%;
+    max-width: 720px;
+    justify-self: start;
+}
+
+.area-locacoes h1 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #e8eef5;
+    margin-bottom: 22px;
+}
+
+.area-locacoes h2 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #f0f4f8;
+    margin-bottom: 10px;
+}
+
+.adicionarLocacao {
+    margin-top: 34px;
+}
+
+.adicionarmulta {
+    margin-top: 54px;
+}
+
+
+.box-card {
+    width: 100%;
+    border: 1px solid rgba(226, 234, 244, 0.45);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 14px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+
+.campo-linha {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid rgba(226, 234, 244, 0.45);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.campo-linha label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #e6edf5;
+    white-space: nowrap;
+}
+
+.campo-linha input {
+    width: 130px;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(226, 234, 244, 0.35);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.75rem;
+    padding: 2px 4px;
+    outline: none;
+}
+
+.campo-linha input:focus {
+    border-bottom-color: #ffffff;
+}
+
+
+.bloco-carro {
+    display: flex;
+    flex-direction: column; /* coloque "row" se quiser ao lado, em vez de embaixo */
+    align-items: flex-end;  /* coloque "flex-start" para alinhar à esquerda */
+    gap: 8px;               /* distância entre o quadrado de Carro e o botão */
+    min-width: 0;
+}
+.bloco-carro .campo-linha {
+    width: 100%;
+}
+
+.btn-lupa {
+    position: relative;
+    top: 0;     /* ajuste fino para descer/subir */
+    left: 0;    /* ajuste fino para esquerda/direita */
+    background-color: #d8e2ec;
+    color: #243447;
+    border: none;
+    border-radius: 4px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-lupa:hover {
+    background-color: #e8eff6;
+}
+
+
+
+.rodape-card {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.btn-adicionar {
+    background-color: #d8e2ec;
+    color: #243447;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 18px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-adicionar:hover {
+    background-color: #e8eff6;
 }
