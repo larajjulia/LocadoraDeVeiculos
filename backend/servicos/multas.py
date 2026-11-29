@@ -87,6 +87,7 @@ class MultasDataBase():
                     L.ID_Locacao,
                     M.Data_Hora,
                     M.Valor_Multa,
+                    M.Status,
                     CASE 
                         WHEN MD.Data_Hora IS NOT NULL THEN 'Atraso na Devolução'
                         WHEN MA.Data_Hora IS NOT NULL THEN 'Avaria no Veículo'
@@ -113,8 +114,9 @@ class MultasDataBase():
             params.append(cpf)
 
         if categoria:
-                    query += " AND CAT.Nome = %s"
-                    params.append(categoria)
+            query += "AND (%s::VARCHAR IS NULL OR TRIM(CAT.nome) ILIKE TRIM(%s::VARCHAR))"
+            params.append(categoria)
+            params.append(categoria)
         
         return self.db.execute_select_all(query, params)
     

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionário - Frotas </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="funcionario_frotas.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
+</head>
+<body>
+    <div id="header"></div>
+
+        <section class="perfil-funcionario">
+            <div class="foto-perfil"></div>
+            <div class="dados-perfil">
+                <h2 id="nome-funcionario">Seu nome</h2>
+                <p id="cargo-funcionario">Cargo</p>
+            </div>
+        </section>
+
+
+        <main class="conteudo">
+
+        <aside class="menu-lateral" aria-label="Menu do funcionário">
+            <nav>
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Locações</a></li>
+                    <li><a href="#">Pagamentos</a></li>
+                    <li><a href="funcionario_frotas.html" aria-current="page">Frotas</a></li>
+                    <li><a href="#">Configurações</a></li>
+                    <li><a href="#">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <section class="area-frotas">
+        <h1>Frotas</h1>
+
+
+        <h2>Pesquisar por Carros</h2>
+        <div class ="box-pesquisa">
+            <div class ="campos-pesquisa">
+                <input type="text" placeholder="ID">
+                <input type="text" placeholder="Placa do veículo">
+                <input type="text" placeholder="CPF">
+                <input type="text" placeholder="Modelo">
+                <button type="button" aria-label="Pesquisar">
+                    <img src="/frontend/images/icones/pesquisar.png" alt="Pesquisar" class ="icone-pesquisar">
+                </button>
+            </div>
+        </div>
+
+        <div class="card-veiculo">
+            <div class="imagem-veiculo">
+                <img src="/frontend/images/carros/categoria-3.jpeg" alt="Imagem do veículo">
+            </div>
+
+            <div class="info-veiculo">
+                <p><strong>Placa do Veículo:</strong> ABC-1D23</p>
+                <p><strong>Manutenção:</strong> Em dia</p>
+                <p><strong>Status:</strong> Disponível</p>
+                <p><strong>ID da última locação:</strong> 104</p>
+            </div>
+            <button type="button" class="btn-editar">Editar</button>
+        </div>
+
+        <div class="historico-veiculo">
+            <div class="topo-historico">
+                <h2>Histórico</h2>
+                <select id="filtro-periodo" aria-label="Período">
+                    <option value="">Período</option>
+                </select>
+            </div>
+
+            <div class="box-historico">
+                <table class="tabela-historico">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Período</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-historico">
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="adicionar-carro">
+            <h2>Adicionar carro</h2>
+
+            <form id="form-adicionar-carro" class="form-adicionar-carro">
+
+                <label class="campo-imagem-carro" for="input-imagem-carro">
+                    <span>Imagem</span>
+                    <input type="file" id="input-imagem-carro" name="imagem" accept="image/*">
+                </label>
+
+                <div class="campos-carro">
+                    <input type="text" id="placa-carro" name="placa" placeholder="Placa do veículo">
+                    <input type="number" id="quilometragem-carro" name="quilometragem" placeholder="Quilometragem">
+                    <input type="number" step="0.01" id="valor-seguro-carro" name="valor_seguro" placeholder="Valor do seguro">
+                    <input type="text" id="estado-carro" name="estado" placeholder="Estado">
+                    <input type="text" id="categoria-carro" name="categoria" placeholder="Categoria">
+                    <input type="text" id="modelo-carro" name="modelo" placeholder="Modelo">
+                    <input type="number" step="0.01" id="valor-diaria-carro" name="valor_diaria" placeholder="Valor diária">
+                </div>  
+                <button type="submit" class="btn-adicionar">Adicionar</button>
+            </form>
+        </div>
+    </section>
+
+        
+        
+    </main>
+    <div id="footer"></div>
+    <script>
+      fetch("../../components/header_perfil.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("header").innerHTML = html;
+      });
+      fetch("/frontend/components/footer.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("footer").innerHTML = html;
+      });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="/frontend/components/reveal.js"></script>
+
+
+</body>
+</html>
