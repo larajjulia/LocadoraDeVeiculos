@@ -97,12 +97,64 @@
           </div>
         </section>
 
+        <!-- FORMULÁRIO FILTRO MULTAS -->
+
+        <form id="form-filtro-multas" class="barra-filtros">
+        <div class="campo-filtro campo-cliente">
+          <label for="input-cpf">Cliente</label>
+          <select id="input-cpf">
+            <option value="">Todos os clientes...</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="input-categoria">Categoria</label>
+          <select id="input-categoria">
+            <option value="">Todas as categorias...</option>
+          </select>
+        </div>
+
+        <div class="campo-filtro">
+          <label for="datahora-inicio">Gerada a partir de</label>
+          <input type="datetime-local" id="datahora-inicio">
+        </div>
+
+        <div class="campo-filtro">
+          <label for="datahora-fim">Até</label>
+          <input type="datetime-local" id="datahora-fim">
+        </div>
+
+        <button type="submit" class="botao-filtrar">Filtrar Multas</button>
+      </form>
+
+      <div class="tabela-container">
+        <table class="tabela-multas">
+          <thead>
+            <tr>
+              <th>ID Locação</th>
+              <th>Cliente</th>
+              <th>Categoria / Veículo</th>
+              <th>Tipo de Multa</th>
+              <th>Gerada em</th>
+              <th>Valor</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-multas">
+            <tr>
+              <td colspan="7">Carregando multas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       </div>
 
      </main>
 
      <script src="pagamentos.js"></script>
-    
+     <script src="multas.js"></script>
+
      <footer id="footer"></footer>
 
     <script>
