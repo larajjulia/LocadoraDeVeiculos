@@ -71,7 +71,7 @@ class CarrosDoDatabase():
                 """
 
         query = f"""
-                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, ca.valor_diaria
+                SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, c.quilometragem, ca.valor_diaria, ca.nome AS nome_categoria
                 FROM carro c INNER JOIN categoria ca ON c.categoria = ca.id_categoria
                 WHERE c.modelo = %(modelo)s
                 AND {filtro_locacao};
@@ -82,7 +82,7 @@ class CarrosDoDatabase():
 
         if not carros:
             query2 = f"""
-                    SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, ca.valor_diaria
+                    SELECT c.placa_veiculo, c.modelo, c.categoria, c.estado, c.quilometragem, ca.valor_diaria, ca.nome AS nome_categoria
                     FROM carro c INNER JOIN categoria ca ON c.categoria = ca.id_categoria
                     WHERE c.categoria = (
                         SELECT categoria FROM carro WHERE modelo = %(modelo)s LIMIT 1
@@ -151,6 +151,16 @@ class CarrosDoDatabase():
             historico.append({"situacao": "Disponível", "inicio": marcador, "fim": agora})
 
         return historico
+    
+    def get_catalogo(self):
+        query = """
+                SELECT c.placa_veiculo, c.modelo, c.categoria, c.quilometragem,
+                        ca.valor_diaria, ca.nome AS nome_categoria
+                FROM carro c
+                INNER JOIN categoria ca ON c.categoria = ca.id_categoria
+                ORDER BY c.modelo;
+                """
+        return self.db.execute_select_all(query)
 
 
          

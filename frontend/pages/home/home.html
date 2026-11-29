@@ -1,4 +1,4 @@
-<!Doctype html>
+<!doctype html>
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
@@ -6,38 +6,44 @@
     <title>Home</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../index.css" />
-    <link rel="stylesheet" href="/frontend/components/header.css">
-    <link rel="stylesheet" href="/frontend/components/footer.css">
-    <link rel="shortcut icon" href="/frontend/images/favicon.png?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="/frontend/components/header.css" />
+    <link rel="stylesheet" href="/frontend/components/footer.css" />
+    <link
+      rel="shortcut icon"
+      href="/frontend/images/favicon.png?v=2"
+      type="image/x-icon"
+    />
   </head>
   <body>
     <div id="header"></div>
 
-  <section class="hero">
-    <div>
-      <h1>Encontre Seu Carro<br />Sob <span>Medida</span></h1>
-      <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
-    </div>
+    <section class="hero">
+      <div>
+        <h1>Encontre Seu Carro<br />Sob <span>Medida</span></h1>
+        <p>Do econômico ao esportivo,<br />pronto para o seu destino!</p>
+      </div>
 
-    <div class="hero-botoes">
-      <a class="hero-botao" href="/frontend/pages/locacao/locacao.html">Alugue já</a>
-    </div>
+      <div class="hero-botoes">
+        <a class="hero-botao" href="/frontend/pages/locacao/locacao.html"
+          >Alugue já</a
+        >
+      </div>
 
-    <div class="icones">
-      <div>
-        <img src="/frontend/images/icones/car.png" alt="">
-        <span><strong>+10.000</strong>Carros disponíveis</span>
+      <div class="icones">
+        <div>
+          <img src="/frontend/images/icones/car.png" alt="" />
+          <span><strong>+100</strong>Carros disponíveis</span>
+        </div>
+        <div>
+          <img src="/frontend/images/icones/location.png" alt="" />
+          <span><strong>Vendedor confiável</strong>Verificado e avaliado</span>
+        </div>
+        <div>
+          <img src="/frontend/images/icones/money.png" alt="" />
+          <span><strong>Melhor preço</strong>Valores competitivos</span>
+        </div>
       </div>
-      <div>
-        <img src="/frontend/images/icones/location.png" alt="">
-        <span><strong>Vendedor confiável</strong>Verificado e avaliado</span>
-      </div>
-      <div>
-        <img src="/frontend/images/icones/money.png" alt="">
-        <span><strong>Melhor preço</strong>Valores competitivos</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
     <main class="conteudo">
       <form id="form-busca" class="pesquisa">
@@ -48,41 +54,65 @@
         </datalist>
 
         <div class="filtros">
-          <label>Retirada <input type="datetime-local" name="retirada" required /></label>
-          <label>Devolução <input type="datetime-local" name="devolucao" required /></label>
+          <label
+            >Retirada <input type="datetime-local" name="retirada" required
+          /></label>
+          <label
+            >Devolução <input type="datetime-local" name="devolucao" required
+          /></label>
           <button type="submit" class="hero-botao">Buscar</button>
         </div>
       </form>
 
       <section class="carros">
-        <h2>Carros disponíveis</h2>
+        <h2>Veja nossos carros!</h2>
         <p id="mensagem"></p>
-        <div id="lista-carros"></div>
+        <div class="carrossel">
+          <button type="button" class="seta" id="seta-anterior" aria-label="Carros anteriores">
+            <svg viewBox="0 0 24 24"><path d="M15.5 5l-7 7 7 7" /></svg>
+          </button>
+
+          <div id="lista-carros"></div>
+
+          <button type="button" class="seta" id="seta-proxima" aria-label="Próximos carros">
+            <svg viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7" /></svg>
+          </button>
+        </div>
       </section>
 
       <template id="card-carro">
         <article class="card">
-          <img src="/frontend/images/carro.png" alt="" />
+          <img alt="" />
           <h3 class="card-modelo"></h3>
-          <strong class="card-preco"></strong>
-          <a href="/frontend/pages/locacao/locacao.html">
-            <button type="button" class="hero-botao">Alugar</button>
-          </a>
+          <div class="card-info">
+            <div><strong>Marca:</strong> <span class="card-marca"></span></div>
+            <div>
+              <strong>Categoria:</strong> <span class="card-categoria"></span>
+            </div>
+            <div><strong>Km:</strong> <span class="card-km"></span></div>
+          </div>
+          <div class="card-rodape">
+            <strong class="card-preco"></strong>
+            <a
+              class="hero-botao card-botao"
+              href="/frontend/pages/locacao/locacao.html"
+              >Alugar</a
+            >
+          </div>
         </article>
       </template>
     </main>
-    <footer id="footer">
-    </footer>
+    <footer id="footer"></footer>
     <script>
-        fetch("../../components/header.html")
+      fetch("../../components/header.html")
         .then((response) => response.text())
         .then((html) => {
-            document.getElementById("header").innerHTML = html;
+          document.getElementById("header").innerHTML = html;
         });
-        fetch("/frontend/components/footer.html")
+      fetch("/frontend/components/footer.html")
         .then((response) => response.text())
         .then((html) => {
-            document.getElementById("footer").innerHTML = html;
+          document.getElementById("footer").innerHTML = html;
         });
     </script>
     <script src="/frontend/pages/home/home.js"></script>
