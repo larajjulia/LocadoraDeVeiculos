@@ -40,14 +40,16 @@ def get_categoria_taxadeutilizacao():
     except ValueError:
         return jsonify({"erro": "Formato de data inválido, use AAAA-MM-DD"}), 400
 
+    placa = request.args.get("placa")
+
     if dataF <= dataI:
         return jsonify({"erro": "data_fim deve ser maior ou igual a data_inicio"}), 400
 
-    if id_categoria:
+    if id_categoria or placa:
         # veículos de uma categoria, do mais locado ao mais ocioso
-        dados = CategoriaDatabase.get_categoria_taxadeutilizacao(id_categoria, dataI, dataF)
+        dados = CategoriaDatabase().get_categoria_taxadeutilizacao(id_categoria, dataI, dataF, placa)
     else:
         # taxa de utilização de todas as categorias
-        dados = CategoriaDatabase.get_taxa_por_categoria(dataI, dataF)
+        dados = CategoriaDatabase().get_taxa_por_categoria(dataI, dataF)
 
     return jsonify(dados), 200
