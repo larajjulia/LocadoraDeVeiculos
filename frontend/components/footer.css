@@ -60,3 +60,14 @@
     font-family: 'Bruno Ace SC';
     font-size: 32px;
 }
+
+.footer-explore, .footer-informacoes {
+    transition: all 0.2s ease-in-out;
+}
+
+.footer-explore:hover, .footer-informacoes:hover {
+    background-color: white;
+    color: #2f4156;
+    border-radius: 4px;
+    transform: scale(1);
+}

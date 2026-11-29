@@ -8,6 +8,7 @@
   	font-size: 32px;
   	color: #000;
   	font-family: Montserrat;
+	background: white;
 }
 
 .header nav {
@@ -70,15 +71,24 @@
 .login-wrapper {
   	height: 26px;
   	width: 75px;
+	border-radius: 8px;
   	background-color: #2f4156;
   	display: flex;
   	align-items: center;
   	justify-content: center;
-  	padding: 3px 7px 0px 6px;
+  	padding: 10px 32px;
   	box-sizing: border-box;
   	font-size: 12px;
   	color: #c8d9e6;
+    transition: all 0.3s ease-in-out;
 }
+
+.login-wrapper:hover {
+    transform: scale(1.10);
+    background: #678ebc;
+    color: #2f4156;
+}	
+
 
 .login {
   	position: relative;
