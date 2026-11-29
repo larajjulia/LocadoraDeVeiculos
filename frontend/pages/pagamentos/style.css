@@ -1,0 +1,308 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f2f5f9 12%,
+    #93aac6 24%,
+    #627d9e 42%,
+    #4c6687 72%,
+    #394f6b 100%
+  );
+}
+
+
+main.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 56px 90px;
+}
+
+
+.perfil-usuario {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 0;
+  margin-left: 0;
+  margin-bottom: 48px;
+}
+
+.avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  flex-shrink: 0;
+}
+
+.info-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-usuario h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.info-usuario span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  padding-left: 6px;
+}
+
+
+.layout-dashboard {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start; /* Essencial para position: sticky funcionar na sidebar */
+}
+
+
+.sidebar {
+  position: sticky;
+  top: 28px;
+  margin-top: 42px;
+  align-self: start;
+  z-index: 10;
+}
+
+.menu-lateral {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-lateral a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.ativo {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.menu-lateral a.sair {
+  margin-top: 8px;
+}
+
+
+.area-pagamentos {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-secao {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+
+.secao-box {
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+
+.box-pesquisa {
+  width: 100%;
+  max-width: 580px;
+  margin-top: 0;
+  margin-left: 0;
+  margin-bottom: 85px;
+}
+
+.subtitulo-box {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.form-pesquisa {
+  border: 1px solid rgba(30, 41, 59, 0.45);
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.linha-campos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.linha-superior .campo-id {
+  flex: 0 0 38%;
+}
+
+.linha-superior .campo-data {
+  flex: 1;
+}
+
+
+.linha-inferior .campo-cpf {
+  flex: 1;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.campo input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 2px 4px;
+  outline: none;
+}
+
+.campo input:focus {
+  border-bottom-color: rgba(255, 255, 255, 0.65);
+}
+
+.campo input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.btn-lupa {
+  background: transparent;
+  border: none;
+  color: #1e293b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-lupa:hover {
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+
+.box-visualizacao-pesquisa {
+  width: 100%;
+  min-height: 155px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  padding: 22px 24px 16px;
+  margin-top: 0;
+  margin-left: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela-pagamentos {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-pagamentos th {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  padding-bottom: 12px;
+}
+
+.tabela-pagamentos td {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.rodape-box {
+  display: flex;
+  justify-content: flex-end; 
+  margin-top: 28px;
+}
+
+.btn-editar {
+  background-color: #d9e2ec;
+  color: #1e293b;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-editar:hover {
+  background-color: #ffffff;
+}
+
+.total-pago {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.total-pago strong {
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
