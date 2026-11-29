@@ -21,6 +21,16 @@ def post_multas():
     MultasDataBase().registra_multa(valor_multa, status, id_locacao, data_hora)
     return jsonify("Inserir Multa")
 
+# Exibir informações das multas do cliente
+@multas_blueprint.route("/multas_cliente", methods=["GET"])
+def get_exibeMultasCliente():
+    cpf = request.args.get('cpf', '').strip()
+    datahora_inicio = request.args.get('datahora_inicio', '').strip()
+    datahora_fim = request.args.get('datahora_fim', '').strip()
+
+    resultado = MultasDataBase().get_exibeMultasCliente(cpf, datahora_inicio, datahora_fim)
+    return jsonify(resultado),200  
+
 #RF07 Exibir valor das multas geradas em um periodo, pesquisa por cliente ou categoria 
 @multas_blueprint.route("/multas_exibir", methods=["GET"])
 def get_exibeMultas():

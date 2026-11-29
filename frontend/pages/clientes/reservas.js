@@ -84,15 +84,15 @@ document.getElementById('form-busca-cpf').addEventListener('submit', async (even
       const r = normalizar(itemOriginal);
 
       const id = r.id_locacao ?? r[0] ?? '-';
-      const modelo = r.modelo ?? r[0] ?? '-';
-      const categoria = r.categoria ?? r.nome ?? r[4] ?? '-';
-      const placa = r.placa_veiculo ?? r[5] ?? '-';
-      const retirada = formatarDataHora(r.datahora_retirada ?? r[6]);
-      const prevDevolucao = formatarDataHora(r.datahora_devolucao_prevista ?? r[7]);
-      const efetDevolucao = (r.datahora_devolucao_efetiva || r[8])
-        ? formatarDataHora(r.datahora_devolucao_efetiva ?? r[8])
+      const modelo = r.modelo ?? r[1] ?? '-';
+      const categoria = r.categoria ?? r.nome ?? r[2] ?? '-';
+      const placa = r.placa_veiculo ?? r[3] ?? '-';
+      const retirada = formatarDataHora(r.datahora_retirada ?? r[4]);
+      const prevDevolucao = formatarDataHora(r.datahora_devolucao_prevista ?? r[5]);
+      const efetDevolucao = (r.datahora_devolucao_efetiva || r[6])
+        ? formatarDataHora(r.datahora_devolucao_efetiva ?? r[7])
         : 'Em andamento';
-      const valor_locacao = Number(r.valor_locacao ?? r[9] ?? 0);
+      const valor_locacao = Number(r.valor_locacao ?? r[8] ?? 0);
       const valor_multa = Number(r.valor_multa ?? r[9] ?? 0);
 
       const tr = document.createElement('tr');

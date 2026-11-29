@@ -36,123 +36,24 @@
             Pendências e Multas
         </h2>
 
+        <form id="form-filtro-multas" class="filtro-cpf">
+            <select id="input-cpf">
+                <option value="">Todos os clientes...</option>
+            </select>
+
+            <input type="datetime-local" id="datahora-inicio" title="Data e hora inicial" />
+            <input type="datetime-local" id="datahora-fim" title="Data e hora final" />
+
+            <button type="submit">Filtrar Multas</button>
+            </form>
+
+            <section id="container-cards-multas" class="grid-cards">
+            <p>Selecione os filtros acima para visualizar as multas.</p>
+            </section>
+
         <!-- CARDS COM MULTAS -->
             <section class="cards-multas">
                 
-                <!-- Card 1 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
-
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
-
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Card 2 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
-
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
-
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Card 3 -->
-                <article class="card">
-                    <img src="../../images/blue_bill.png" alt="Imagem 3D de uma folha de conta branca, em um fundo azul claro">
-                    <div class="card-conteudo">
-                        <div class="card-dados">
-            
-                            <!-- Item 1 (Esquerda da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">ID:</span>
-                                <span class="valor">1042</span>
-                            </div>
-
-                            <!-- Item 2 (Direita da 1ª linha) -->
-                            <div class="dado-item">
-                                <span class="rotulo">Tipo:</span>
-                                <span class="valor">Atraso devolução</span>
-                            </div>
-
-                            <!-- Item 3 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Vencimento:</span>
-                                <span class="valor">10/12/2026</span>
-                            </div>
-
-                            <!-- Item 4 (Linha inteira abaixo) -->
-                            <div class="dado-item linha-inteira">
-                                <span class="rotulo">Valor:</span>
-                                <span class="valor">R$100,00</span>
-                            </div>
-
-                        </div>
-                        <a href="#" class="botao">
-                            <img src="../../images/icone-download.png" alt="" class="icone-botao">
-                            <span>Efetuar pagamento</span>
-                        </a>
-                    </div>
-                </article>
-
             </section>
 
             <h2 class="secao">
@@ -160,6 +61,9 @@
             </h2>
 
     </main>
+
+    <script src="multas.js"></script>
+
     <footer id="footer"></footer>
     <script>
       fetch("../../components/header.html")
