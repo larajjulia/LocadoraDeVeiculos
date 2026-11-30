@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Funcionário</title>
     <link rel="stylesheet" href="faturamento.css">
+    <link rel="stylesheet" href="/frontend/pages/menu.css">
     <link rel="stylesheet" href="../../index.css">
     <link rel="stylesheet" href="/frontend/components/header_perfil.css">
     <link rel="stylesheet" href="/frontend/components/footer.css">
@@ -12,33 +13,36 @@
 </head>
 <body>
     <div id="header_perfil"></div>
-    <main class="conteudo">
+<main class="conteudo">
+    <section class="perfil-usuario">
+        <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="avatar-placeholder">
+        <div class="info-usuario">
+            <h2 class="nome-usuario" id="nome-funcionario">Seu nome</h2>
+            <span id="cargo-funcionario">Cargo</span>
+        </div>
+    </section>
 
-        <!-- MENU LATERAL -->
+    <div class="layout-dashboard">
         <aside class="barra-lateral">
             <nav>
                 <a href="/frontend/pages/dashboard/dashboard.html">Dashboard</a>
                 <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a>
                 <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
                 <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
-                <a href="/frontend/pages/funcionarios/faturamento.html">Faturamento por Categoria</a>
-                <a href="/frontend/pages/funcionarios/fatur-cliente.html">Faturamento por Cliente</a>
-                <a href="/frontend/pages/funcionarios/fat-cli-cat.html">Faturamento por Cliente/Categoria Específica</a>
+                <a href="/frontend/pages/funcionarios/faturamento.html" class="ativo">Faturamento</a>
+                <a href="#">Configurações</a>
                 <a href="/frontend/pages/home/home.html#main">Sair</a>
             </nav>
         </aside>
 
-        <!-- FOTO E NOME DO USUÁRIO -->
+        <div class="painel-conteudo">
+            <nav class="abas">
+                <a href="/frontend/pages/funcionarios/faturamento.html">Por categoria</a>
+                <a href="/frontend/pages/funcionarios/fatur-cliente.html" class="ativo">Por cliente</a>
+                <a href="/frontend/pages/funcionarios/fat-cli-cat.html">Cliente / categoria</a>
+            </nav>
 
-        <section class="perfil-usuario">
-            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="avatar-placeholder">
-            <div class="info-usuario">
-                <h2 class="nome-usuario" id="nome-funcionario">Seu nome</h2>
-                <span id="cargo-funcionario">Cargo</span>
-            </div>
-        </section>
-
-        <!-- FORMULÁRIO PARA BUSCAR POR CLIENTE -->
+            <!-- aqui fica a <section class="secao-multas"> que você já tem -->
 
             <section class="secao-multas">
                 <h2 class="titulo-secao">Faturamento por Cliente</h2>
@@ -74,9 +78,9 @@
                     </tbody>
                     </table>
                 </div>
-                </section>
-
-    </main>
+                </section>   </div>
+    </div>
+</main>
 
     
     <script src="fatur-cliente.js"></script>
