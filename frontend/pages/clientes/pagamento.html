@@ -6,13 +6,13 @@
     <title>Cliente</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../index.css">
-    <link rel="stylesheet" href="/frontend/components/header.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
     <link rel="stylesheet" href="/frontend/components/footer.css">
     <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="/frontend/pages/menu.css">
 </head>
 <body>
-    <div id="header"></div>
+    <div id="header_perfil"></div>
     <main class="conteudo">
     <div class="perfil-usuario">
         <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
@@ -59,10 +59,10 @@
 
     <footer id="footer"></footer>
     <script>
-      fetch("../../components/header.html")
+      fetch("../../components/header_perfil.html")
       .then((response) => response.text())
       .then((html) => {
-          document.getElementById("header").innerHTML = html;
+          document.getElementById("header_perfil").innerHTML = html;
       });
       fetch("/frontend/components/footer.html")
       .then((response) => response.text())

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionário</title>
+    <link rel="stylesheet" href="faturamento.css">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <div id="header_perfil"></div>
+    <main class="conteudo">
+
+        <!-- MENU LATERAL -->
+        <aside class="barra-lateral">
+            <nav>
+                <a href="/frontend/pages/dashboard/dashboard.html">Dashboard</a>
+                <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a>
+                <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
+                <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
+                <a href="/frontend/pages/funcionarios/faturamento.html">Faturamento-Categoria</a>
+                <a href="/frontend/pages/funcionarios/fatur-cliente.html">Faturamento-Cliente</a>
+                <a href="/frontend/pages/home/home.html#main">Sair</a>
+            </nav>
+        </aside>
+
+        <!-- FOTO E NOME DO USUÁRIO -->
+
+        <div class="perfil-usuario">
+            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
+            <span class="nome-usuario">Seu Nome</span>
+        </div>
+
+        <!-- FORMULÁRIO PARA BUSCAR POR CLIENTE -->
+
+            <section class="secao-multas">
+                <h2 class="titulo-secao">Faturamento por Cliente</h2>
+
+                <form id="form-filtro-valor-cliente" class="barra-filtros">
+                    <div class="campo-filtro">
+                    <label for="cli-data-inicio">Retirada a partir de</label>
+                    <input type="datetime-local" id="cli-data-inicio" />
+                    </div>
+
+                    <div class="campo-filtro">
+                    <label for="cli-data-fim">Até</label>
+                    <input type="datetime-local" id="cli-data-fim" />
+                    </div>
+
+                    <button type="submit" class="botao-filtrar">Filtrar</button>
+                </form>
+
+                <div class="tabela-container">
+                    <table class="tabela-multas">
+                    <thead>
+                        <tr>
+                        <th>Cliente</th>
+                        <th>CPF</th>
+                        <th>Qtd. de Locações</th>
+                        <th>Valor Total Arrecadado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela-valor-cliente">
+                        <tr>
+                        <td colspan="4">Carregando dados...</td>
+                        </tr>
+                    </tbody>
+                    </table>
+                </div>
+                </section>
+
+    </main>
+
+    
+    <script src="fatur-cliente.js"></script>
+
+    <footer id="footer"></footer>
+    <script>
+      fetch("../../components/header_perfil.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("header_perfil").innerHTML = html;
+      });
+      fetch("/frontend/components/footer.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("footer").innerHTML = html;
+      });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="/frontend/components/reveal.js"></script>
+</body>
+</html>

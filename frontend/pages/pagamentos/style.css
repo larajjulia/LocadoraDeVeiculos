@@ -91,6 +91,14 @@ main.conteudo {
   gap: 20px;
 }
 
+.menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 6px;
+}
+
 .menu-lateral a {
   text-decoration: none;
   color: rgba(255, 255, 255, 0.85);
