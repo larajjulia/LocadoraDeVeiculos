@@ -52,13 +52,17 @@ def get_carros_bloqueados():
 
 @carros_blueprint.route("/carros/historico", methods=["GET"])
 def get_historico():
-    placa = request.args.get("placa", "")
+    placa = request.args.get("placa", "").strip().upper()
     meses = request.args.get("meses", "")
-    
-    if not placa or not meses:
+
+    if not placa or not meses.isdigit() or int(meses) < 1:
         return jsonify("Informe a placa e o período em meses."), 400
 
-    return jsonify(CarrosDoDatabase().get_historico(placa, meses)), 200
+    historico = CarrosDoDatabase().get_historico(placa, int(meses))
+    for periodo in historico:
+        periodo["inicio"] = periodo["inicio"].isoformat()
+        periodo["fim"] = periodo["fim"].isoformat()
+    return jsonify(historico), 200
 
 #RF09
 @carros_blueprint.route("/carros/taxa-de-utilizacao-da-frota", methods=["GET"])
