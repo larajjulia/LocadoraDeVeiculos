@@ -28,30 +28,10 @@ main {
 
 /* PERFIL DO USUÁRIO */ 
 
-/* Para alinhar a foto do usuário com o nome */
-.perfil-usuario {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
-}
-
-/* Imagem circular */
-.perfil-usuario .user-photo {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #ffffff;
-    flex-shrink: 0;
-}
-
-/* Nome do usuário */
-.perfil-usuario .nome-usuario {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #ffffff;
-}
+.perfil-usuario { display: flex; align-items: center; gap: 22px; margin-bottom: 48px; }
+.user-photo { width: 72px; height: 72px; border-radius: 50%; background: #d9d9d9; object-fit: cover; }
+.nome-usuario { display: block; font-size: 1.15rem; font-weight: 700; color: #1e293b; }
+.cargo { display: block; font-size: .78rem; font-weight: 600; color: #334155; }
 
 /* BARRA LATERAL */
 
