@@ -86,7 +86,7 @@ class LocacaoDatabase():
         query = """
                 SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, COALESCE(SUM(L.Valor_Locacao), 0)::FLOAT AS Valor_Locacao_Total
                 FROM Cliente AS CL, Locacao AS L
-                WHERE CL.CPF = L.CPF AND
+                WHERE CL.CPF = L.CPF
                     AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada >= %s::TIMESTAMP)
                     AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada <= %s::TIMESTAMP)
                 GROUP BY CL.CPF, CL.Nome_Completo
