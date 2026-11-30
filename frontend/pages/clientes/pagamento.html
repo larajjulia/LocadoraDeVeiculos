@@ -9,67 +9,52 @@
     <link rel="stylesheet" href="/frontend/components/header_perfil.css">
     <link rel="stylesheet" href="/frontend/components/footer.css">
     <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="/frontend/pages/menu.css">
 </head>
 <body>
     <div id="header_perfil"></div>
     <main class="conteudo">
+    <div class="perfil-usuario">
+        <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
+        <span class="nome-usuario">Seu Nome</span>
+    </div>
 
-        <!-- MENU LATERAL -->
+    <div class="painel">
         <aside class="barra-lateral">
             <nav>
-                <a href="/frontend/pages/clientes/clientes.html">Locações</a></li>
-                <a href="/frontend/pages/clientes/pagamento.html">Pagamentos</a></li>
-                <a href="#secao3">Avisos</a></li>
-                <a href="#secao4">Configurações</a></li>
-                <a href="/frontend/pages/home/home.html#main">Sair</a></li>
+                <a href="/frontend/pages/clientes/clientes.html">Locações</a>
+                <a href="/frontend/pages/clientes/pagamento.html" class="ativo">Pagamentos</a>
+                <a href="#secao3">Avisos</a>
+                <a href="#secao4">Configurações</a>
+                <a href="/frontend/pages/home/home.html#main">Sair</a>
             </nav>
         </aside>
 
-        <!-- USUÁRIO -->
+        <div class="painel-conteudo">
+            <h2 class="secao">Pendências e Multas</h2>
 
-        <div class="perfil-usuario">
-            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
-            <span class="nome-usuario">Seu Nome</span>
+            <form id="form-filtro-multas" class="barra-filtros">
+                <div class="campo-filtro campo-cliente">
+                    <label for="input-cpf">Cliente</label>
+                    <select id="input-cpf" required>
+                        <option value="">Selecione um cliente...</option>
+                    </select>
+                </div>
+                <div class="campo-filtro">
+                    <label for="datahora-inicio">Gerada a partir de</label>
+                    <input type="datetime-local" id="datahora-inicio">
+                </div>
+                <div class="campo-filtro">
+                    <label for="datahora-fim">Até</label>
+                    <input type="datetime-local" id="datahora-fim">
+                </div>
+                <button type="submit" class="botao-filtrar">Filtrar Multas</button>
+            </form>
+
+            <section class="cards-multas"></section>
         </div>
-
-        <h2 class="secao">
-            Multas
-        </h2>
-
-        <!-- FORMULÁRIO PARA FILTRAR AS MULTAS -->
-
-        <form id="form-filtro-multas" class="barra-filtros">
-            <div class="campo-filtro campo-cliente">
-                <label for="input-cpf">Cliente</label>
-                <select id="input-cpf" required>
-                <option value="">Selecione um cliente...</option>
-                </select>
-            </div>
-
-            <div class="campo-filtro">
-                <label for="datahora-inicio">Gerada a partir de</label>
-                <input type="datetime-local" id="datahora-inicio">
-            </div>
-
-            <div class="campo-filtro">
-                <label for="datahora-fim">Até</label>
-                <input type="datetime-local" id="datahora-fim">
-            </div>
-
-            <button type="submit" class="botao-filtrar">Filtrar Multas</button>
-        </form>
-
-        <!-- CARDS COM MULTAS -->
-            <section class="cards-multas">
-                
-            </section>
-
-            <h2 class="secao">
-                Histórico
-            </h2>
-
-    </main>
-
+    </div>
+</main>
     <script src="multas.js"></script>
 
     <footer id="footer"></footer>

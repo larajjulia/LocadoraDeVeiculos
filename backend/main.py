@@ -11,6 +11,7 @@ from rotas.multas_avaria import multas_avaria_blueprint
 from rotas.pagamento_locacao import pagamento_locacao_blueprint
 from rotas.pagamento_multa import pagamento_multa_blueprint
 from rotas.categoria import categoria_blueprint
+from rotas.dashboard import dashboard_blueprint
 
 # temos um servidor, em que vamos cadastrar algumas rotas
 # Rotas: servem para buscar informações nessa API
@@ -48,6 +49,9 @@ app.register_blueprint(pagamento_multa_blueprint)
 
 #cadastrar a rota de categoria
 app.register_blueprint(categoria_blueprint)
+
+
+app.register_blueprint(dashboard_blueprint)
 
 
 app.run("0.0.0.0", port=8000, debug=False)
