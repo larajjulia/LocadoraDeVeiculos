@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locação</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <div id="header_perfil"></div>
+
+    <main class="conteudo">
+
+        <!-- MENU LATERAL -->
+        <aside class="barra-lateral">
+            <nav>
+                <a href="/frontend/pages/dashboard/dashboard.html">Dashboard</a>
+                <a href="/frontend/pages/locacao/locacao.html" class="ativo">Locações</a>
+                <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
+                <a href="/frontend/pages/funcionarios/funcionario.html">Frotas</a>
+                <a href="#secao4">Configurações</a>
+                <a href="/frontend/pages/home/home.html#main">Sair</a>
+            </nav>
+        </aside>
+
+        <div class="perfil-usuario">
+            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
+            <span class="nome-usuario">Seu Nome</span>
+            <span class="cargo">Cargo</span>
+        </div>
+        
+        <h1 class="dashboard">Dashboard Geral</h1>
+        
+        
+            <p class="i">Indicadores Financeiros</p>
+
+       
+
+       
+            <p class="g">Gestão</p>
+        
+            <p class="o">Operações de Frota</p>
+        
+        </main>
+
+        <div id="footer"></div>
+    <script>
+      fetch("/frontend/components/header_perfil.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("header_perfil").innerHTML = html;
+      });
+      fetch("/frontend/components/footer.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("footer").innerHTML = html;
+      });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="/frontend/components/reveal.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+main {
+    flex: 1;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: #1c1c1c;
+    min-height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        #eef2f6 0%,
+        #8fa9c7 14%,
+        #5b7ba3 35%,
+        #446186 68%,
+        #324a68 100%
+    );
+}
+
+
+.conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 48px 100px;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 720px);
+    grid-template-areas:
+        "perfil perfil"
+        "menu   locacoes";
+    column-gap: 48px;
+    row-gap: 28px;
+    align-items: start;
+    justify-content: start;
+}
+
+.perfil-usuario {
+    grid-area: perfil;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-self: start;
+}
+
+.user-photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #d9d9d9;
+}
+
+.nome-usuario {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1c1c1c;
+}
+
+.cargo {
+    display: block;
+    font-size: 0.7rem;
+    color: #3a4654;
+    margin-top: 2px;
+}
+
+.barra-lateral {
+    grid-area: menu;
+    justify-self: start;
+    width: 100%;
+    position: sticky;
+    top:32px;
+    z-index:2
+}
+
+.barra-lateral nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 6px;
+}
+
+.barra-lateral a {
+    text-decoration: none;
+    color: #f2f5f9;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.barra-lateral a:hover,
+.barra-lateral a.ativo {
+    opacity: 0.75;
+    font-weight: 600;
+}
+
+ .dashboard{
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #e8eef5;
+    margin-bottom: 22px;
+ }
+
+ .i{
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e8eef5;
+    margin-top: -30px;
+    margin-left:300px ;
+
+ }
+
+ .g{
+   font-size: 1.05rem;
+    font-weight: 300;
+    color: #e8eef5;
+    margin-top: 60px;
+    margin-left:70px ;
+ }
+ .o{
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e8eef5;
+    margin-top: 80px;
+    margin-left:300px ;
+ }
