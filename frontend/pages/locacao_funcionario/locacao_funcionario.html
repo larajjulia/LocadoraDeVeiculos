@@ -6,12 +6,12 @@
     <title>Locação</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../../index.css">
-    <link rel="stylesheet" href="/frontend/components/header.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
     <link rel="stylesheet" href="/frontend/components/footer.css">
     <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
 </head>
 <body>
-    <div id="header"></div>
+    <div id="header_perfil"></div>
 
     <main class="conteudo">
 
@@ -19,9 +19,9 @@
         <aside class="barra-lateral">
             <nav>
                 <a href="#secao1">Dashboard</a>
-                <a href="/frontend/pages/locacao/locacao.html" class="ativo">Locações</a>
-                <a href="#secao3">Pagamentos</a>
-                <a href="#secao4">Frotas</a>
+                <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html" class="ativo">Locações</a>
+                <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
+                <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
                 <a href="#secao4">Configurações</a>
                 <a href="/frontend/pages/home/home.html#main">Sair</a>
             </nav>
@@ -146,10 +146,10 @@
 
     <div id="footer"></div>
     <script>
-      fetch("/frontend/components/header.html")
+      fetch("/frontend/components/header_perfil.html")
       .then((response) => response.text())
       .then((html) => {
-          document.getElementById("header").innerHTML = html;
+          document.getElementById("header_perfil").innerHTML = html;
       });
       fetch("/frontend/components/footer.html")
       .then((response) => response.text())

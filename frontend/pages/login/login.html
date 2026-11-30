@@ -32,19 +32,12 @@
         <input type="password" id="senha" name="senha" autocomplete="current-password" required>
 
         <a href="/frontend/pages/cadastro/cadastro.html" class="cadastro">Não tenho cadastro</a>
+
+        <button type="button" class="loginF" id="loginF">Sou funcionário</button>
+
+         <button type="button" class="loginC" id="loginC">Entrar</button>
       </form>
 
-      <!-- Onda no rodapé 
-      <svg class="onda" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#2f4156"/>
-            <stop offset="1" stop-color="#2f4156"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#grad)"
-              d="M0 400 L0 300 C150 120 250 95 330 97 C480 100 600 285 760 280 C1000 272 1250 120 1440 10 L1440 400 Z"/>
-      </svg> -->
     </main>
 
     <footer id="footer"></footer>
@@ -64,5 +57,16 @@
     </script>
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="/frontend/components/reveal.js"></script>
+    <script>
+     document.getElementById("loginF").addEventListener("click", () => {
+     window.location.href = "../locacao_funcionario/locacao_funcionario.html";
+      });
+    </script>
+
+    <script>
+     document.getElementById("loginC").addEventListener("click", () => {
+     window.location.href = "../clientes/clientes.html";
+      });
+    </script>
   </body>
 </html>

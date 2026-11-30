@@ -1,10 +1,7 @@
-// ===================================================================
-// locacao.js - Página de Locações
-// Conecta os formulários do locacao.html ao backend Flask.
-// ===================================================================
 
-//const API_URL = "http://localhost:8000"; // ajuste para a porta do seu Flask
-const API_URL = "http://127.0.0.1:8000";
+
+const API_URL = "http://localhost:8000"; 
+
 // ------------------------- utilitários -------------------------
 
 async function requisitar(caminho, opcoes = {}) {

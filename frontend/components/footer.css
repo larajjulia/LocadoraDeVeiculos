@@ -89,3 +89,14 @@
 main.conteudo {
     padding-bottom: 150px;   
 }
+
+.redes-wrapper a {
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.redes-wrapper a:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
