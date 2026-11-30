@@ -66,7 +66,7 @@ class LocacaoDatabase():
         inicio = data_inicio if data_inicio else None
         fim = data_fim if data_fim else None
         query = """
-                SELECT CAT.Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+                SELECT CAT.Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, COALESCE(SUM(L.Valor_Locacao), 0)::FLOAT AS Valor_Locacao_Total
                 FROM Carro AS C, Locacao AS L, Categoria AS CAT
                 WHERE C.Placa_Veiculo = L.Placa_Veiculo 
                 AND C.Categoria = CAT.ID_Categoria
