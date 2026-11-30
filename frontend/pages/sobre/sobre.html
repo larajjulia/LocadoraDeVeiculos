@@ -3,32 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+    <title>Sobre Nós | Locadora de Veículos</title>
     <link rel="stylesheet" href="sobre.css" />
     <link rel="stylesheet" href="../../index.css" />
-    <link rel="stylesheet" href="/frontend/components/header.css">
-    <link rel="stylesheet" href="/frontend/components/footer.css">
-    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
-
+    <link rel="stylesheet" href="/frontend/components/header.css" />
+    <link rel="stylesheet" href="/frontend/components/footer.css" />
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon" />
   </head>
   <body>
     <div id="header"></div>
-    <main class="conteudo">
-      
 
+    <main class="conteudo">
+      <section class="sobre-historia container">
+        <div class="historia-texto">
+          <h2>Nossa História</h2>
+          <p>
+            Fundada no início dos anos 2000 na <strong>Zona Leste de São Paulo</strong>, nossa locadora começou como um negócio de <strong>estrutura familiar</strong>, movido pelo desejo de tornar a locação de veículos simples, transparente e acolhedora.
+          </p>
+          <p>
+            Ao longo dos anos, fomos crescendo e expandindo nossa operação com base na confiança e na segurança, cuidando de perto da frota e de cada cliente que faz parte dessa trajetória.
+          </p>
+        </div>
+
+        <div class="historia-imagem">
+          <img src="/frontend/images/imgfundocarro.jpeg" alt="Veículo da frota da locadora" />
+        </div>
+      </section>
     </main>
-    <footer id="footer">
-    </footer>
+
+    <footer id="footer"></footer>
+
     <script>
-        fetch("../../components/header.html")
+      fetch("../../components/header.html")
         .then((response) => response.text())
         .then((html) => {
-            document.getElementById("header").innerHTML = html;
+          document.getElementById("header").innerHTML = html;
         });
-        fetch("/frontend/components/footer.html")
+      fetch("/frontend/components/footer.html")
         .then((response) => response.text())
         .then((html) => {
-            document.getElementById("footer").innerHTML = html;
+          document.getElementById("footer").innerHTML = html;
         });
     </script>
     <script src="https://unpkg.com/scrollreveal"></script>
