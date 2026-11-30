@@ -50,3 +50,8 @@ input:focus { border-bottom-color: #fff; }
 .form-adicionar-carro .btn-claro { margin-left: auto; align-self: flex-end; }
 
 @media (max-width: 900px) { main.conteudo { padding: 24px; } .campos-carro { grid-template-columns: repeat(2, 1fr); } }
+
+.badge-situacao { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .76rem; font-weight: 600; border: 1px solid rgba(255,255,255,.3); }
+.badge-situacao.disponivel { background: rgba(22,101,52,.65); }
+.badge-situacao.locado { background: rgba(30,64,175,.65); }
+.badge-situacao.manutencao { background: rgba(154,52,18,.65); }
