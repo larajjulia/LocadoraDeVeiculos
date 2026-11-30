@@ -73,8 +73,17 @@ async function carregarValorPorCliente(event) {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  carregarValorPorCliente();
+document.addEventListener('DOMContentLoaded', () => {
+  const tabelaCliente = document.getElementById('corpo-tabela-valor-cliente');
+  if (tabelaCliente) {
+    tabelaCliente.innerHTML =
+      '<tr><td colspan="4" class="texto-centralizado">Informe o período desejado e clique em Filtrar.</td></tr>';
+  }
+
+  const formCliente = document.getElementById('form-filtro-valor-cliente');
+  if (formCliente) {
+    formCliente.addEventListener('submit', filtrarFaturamentoPorCliente);
+  }
 });
 
 const formValorCliente = document.getElementById('form-filtro-valor-cliente');

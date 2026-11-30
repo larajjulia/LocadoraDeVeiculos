@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionário</title>
+    <link rel="stylesheet" href="faturamento.css">
+    <link rel="stylesheet" href="../../index.css">
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
+    <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <div id="header_perfil"></div>
+    <main class="conteudo">
+
+        <!-- MENU LATERAL -->
+        <aside class="barra-lateral">
+            <nav>
+                <a href="/frontend/pages/dashboard/dashboard.html">Dashboard</a>
+                <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a>
+                <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
+                <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
+                <a href="/frontend/pages/funcionarios/faturamento.html">Faturamento por Categoria</a>
+                <a href="/frontend/pages/funcionarios/fatur-cliente.html">Faturamento por Cliente</a>
+                <a href="/frontend/pages/funcionarios/fat-cli-cat.html">Faturamento por Cliente/Categoria Específica</a>
+                <a href="/frontend/pages/home/home.html#main">Sair</a>
+            </nav>
+        </aside>
+
+        <!-- FOTO E NOME DO USUÁRIO -->
+
+        <section class="perfil-usuario">
+            <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="avatar-placeholder">
+            <div class="info-usuario">
+                <h2 class="nome-usuario" id="nome-funcionario">Seu nome</h2>
+                <span id="cargo-funcionario">Cargo</span>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO PARA BUSCAR POR CLIENTE -->
+
+        <section class="secao-multas">
+            <h2 class="titulo-secao">Faturamento por Cliente ou Categoria Específica</h2>
+
+            <form id="form-filtro-cli-cat" class="barra-filtros">
+                <div class="campo-filtro">
+                <label for="filtro-cpf">Cliente (CPF)</label>
+                <select id="filtro-cpf">
+                    <option value="" disabled selected>Selecione um cliente</option>
+                </select>
+                </div>
+
+                <div class="campo-filtro">
+                <label for="filtro-categoria">Categoria</label>
+                <select id="filtro-categoria">
+                    <option value="" disabled selected>Selecione uma categoria</option>
+                </select>
+                </div>
+
+                <div class="campo-filtro">
+                <label for="filtro-data-inicio">Retirada a partir de</label>
+                <input type="datetime-local" id="filtro-data-inicio" />
+                </div>
+
+                <div class="campo-filtro">
+                <label for="filtro-data-fim">Até</label>
+                <input type="datetime-local" id="filtro-data-fim" />
+                </div>
+
+                <button type="submit" class="botao-filtrar">Filtrar</button>
+            </form>
+
+            <div class="tabela-container">
+                <table class="tabela-multas">
+                <thead>
+                    <tr>
+                    <th>ID Locação</th>
+                    <th>Cliente</th>
+                    <th>CPF</th>
+                    <th>Categoria</th>
+                    <th>Data Retirada</th>
+                    <th>Valor Locação</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-tabela-cli-cat">
+                    <tr>
+                    <td colspan="6">Carregando locações...</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                    <td colspan="5"><strong>Total Filtrado</strong></td>
+                    <td id="total-filtrado-cli-cat" class="valor-destaque"><strong>R$ 0,00</strong></td>
+                    </tr>
+                </tfoot>
+                </table>
+            </div>
+            </section>
+
+    </main>
+    
+    <script src="fat-cli-cat.js"></script>
+
+    <footer id="footer"></footer>
+    <script>
+      fetch("../../components/header_perfil.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("header_perfil").innerHTML = html;
+      });
+      fetch("/frontend/components/footer.html")
+      .then((response) => response.text())
+      .then((html) => {
+          document.getElementById("footer").innerHTML = html;
+      });
+    </script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="/frontend/components/reveal.js"></script>
+</body>
+</html>

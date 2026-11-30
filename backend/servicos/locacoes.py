@@ -97,23 +97,39 @@ class LocacaoDatabase():
 
 
     def get_valoresParaCliOuCat(self, cpf: str = "", categoria: str = "", data_inicio: str = "", data_fim: str = ""):
-        query = f"""
-                SELECT L.ID_Locacao, L.valor_locacao
-                FROM Locacao AS L, Cliente AS CL, Carro AS C, Categoria AS CAT
-                WHERE L.CPF = CL.CPF AND L.Placa_Veiculo = C.Placa_Veiculo
-                    AND C.Categoria = CAT.ID_Categoria
-                    AND L.DataHora_Retirada BETWEEN '{data_inicio}' AND '{data_fim}'
-                    AND (CL.CPF = '{cpf}' OR CAT.Nome = '{categoria}')
-                """
+        cpf_param = cpf.strip() if cpf else None
+        cat_param = categoria.strip() if categoria else None
+        inicio_param = data_inicio.replace('T', ' ').strip() if data_inicio else None
+        fim_param = data_fim.replace('T', ' ').strip() if data_fim else None
 
-        if cpf:
-            query += f" AND CL.CPF = '{cpf}'"
-
-
-        if categoria:
-            query += f" AND CAT.Nome = '{categoria}'"
-        
-        return self.db.execute_select_all(query)
+        query = """
+            SELECT
+                L.ID_Locacao AS id_locacao,
+                CL.Nome_Completo AS cliente,
+                CL.CPF AS cpf,
+                CAT.Nome AS categoria,
+                L.DataHora_Retirada AS data_retirada,
+                COALESCE(L.Valor_Locacao, 0)::FLOAT AS valor_locacao
+            FROM Locacao AS L
+            JOIN Cliente AS CL
+                ON L.CPF = CL.CPF
+            JOIN Carro AS C
+                ON L.Placa_Veiculo = C.Placa_Veiculo
+            JOIN Categoria AS CAT
+                ON C.Categoria = CAT.ID_Categoria
+            WHERE (%s::VARCHAR IS NULL OR CL.CPF = %s::VARCHAR)
+            AND (%s::VARCHAR IS NULL OR CAT.Nome = %s::VARCHAR)
+            AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada >= %s::TIMESTAMP)
+            AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada <= %s::TIMESTAMP)
+            ORDER BY L.DataHora_Retirada DESC;
+        """
+        params = (
+            cpf_param, cpf_param,
+            cat_param, cat_param,
+            inicio_param, inicio_param,
+            fim_param, fim_param
+        )
+        return self.db.execute_select_all(query, params)
 
 
 #REF08: Calcula o valor total pago por um cliente em um determinado período.

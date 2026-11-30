@@ -467,27 +467,3 @@ main.conteudo {
   background-color: rgba(154, 52, 18, 0.65);
   border: 1px solid rgba(253, 186, 116, 0.4);
 }
-
-/* Responsividade */
-@media (max-width: 900px) {
-  .layout-dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  .secao-multas {
-    grid-column: 1;
-  }
-
-  .barra-filtros {
-    flex-wrap: wrap;
-  }
-
-  .campo-filtro,
-  .campo-filtro.campo-cliente {
-    flex: 1 1 45%;
-  }
-
-  .botao-filtrar {
-    width: 100%;
-  }
-}
