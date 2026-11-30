@@ -2,7 +2,7 @@ body {
     display: flow-root;
     display: flex;
     flex-direction: column;
-    min-height: 200vh;
+    min-height: 100vh;
     background: linear-gradient(to bottom, #678ebc80 0%, #678ebc 35%, #415976 70%, #2f4156 100%);
 }
 
@@ -18,8 +18,8 @@ main {
 
 .container {
   max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 24px;
+  margin: 30px;
+  padding: 30px;
 }
 
 .sobre-historia {
@@ -39,7 +39,7 @@ main {
 .historia-texto p {
   font-size: 1.02rem;
   line-height: 1.75;
-  color: #475569;
+  color: #ffffff;
   margin-bottom: 16px;
 }
 
