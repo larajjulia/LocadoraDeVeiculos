@@ -4,41 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pagamentos</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../index.css">
-    <link rel="stylesheet" href="/frontend/components/header_perfil.css">
-    <link rel="stylesheet" href="/frontend/components/footer.css">
-    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../../index.css" />
+    <link rel="stylesheet" href="/frontend/components/header_perfil.css" />
+    <link rel="stylesheet" href="/frontend/components/footer.css" />
+    <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon" />
   </head>
   <body>
     <div id="header_perfil"></div>
-     <main class="conteudo">
 
-      
+    <main class="conteudo">
+      <!-- Perfil do Usuário -->
       <section class="perfil-usuario">
-        <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="avatar-placeholder">
-        
+        <img
+          src="../../images/icone-usuario.png"
+          alt="Foto do usuário"
+          class="avatar-placeholder"
+        />
+
         <div class="info-usuario">
-          <h2>Seu nome</h2>
+          <h2 class="nome-usuario">Seu nome</h2>
           <span>Cargo</span>
         </div>
       </section>
 
+      <!-- Grid Principal: Sidebar na Coluna 1 | Conteúdo na Coluna 2 -->
       <div class="layout-dashboard">
-
         <aside class="sidebar">
           <nav>
             <ul class="menu-lateral">
               <li><a href="#">DashBoard</a></li>
-              <li><a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a></li>
-              <li><a href="/frontend/pages/pagamentos/pagamentos.html" class="ativo">Pagamentos</a></li>
-              <li><a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a></li>
+              <li>
+                <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a>
+              </li>
+              <li>
+                <a href="/frontend/pages/pagamentos/pagamentos.html" class="ativo">Pagamentos</a>
+              </li>
+              <li>
+                <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
+              </li>
               <li><a href="#">Configurações</a></li>
-              <li><a href="/frontend/pages/home/home.html#main" class="sair">Sair</a></li>
+              <li>
+                <a href="/frontend/pages/home/home.html#main" class="sair">Sair</a>
+              </li>
             </ul>
           </nav>
         </aside>
 
+        <!-- Seção 1: Pagamentos (Coluna 2) -->
         <section class="area-pagamentos">
           <h1 class="titulo-secao">Pagamentos</h1>
 
@@ -65,7 +78,14 @@
                 </div>
 
                 <button type="submit" class="btn-lupa" aria-label="Pesquisar">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   </svg>
@@ -87,8 +107,7 @@
                     <th>Status</th>
                   </tr>
                 </thead>
-                <tbody id="resultado-pesquisa-pagamentos">
-                </tbody>
+                <tbody id="resultado-pesquisa-pagamentos"></tbody>
               </table>
             </div>
 
@@ -98,65 +117,66 @@
           </div>
         </section>
 
-        <!-- FORMULÁRIO FILTRO MULTAS -->
+        <!-- Seção 2: Consulta de Multas (Coluna 2, abaixo de Pagamentos) -->
+        <section class="secao-multas">
+          <h2 class="titulo-secao">Consulta de Multas</h2>
 
-        <form id="form-filtro-multas" class="barra-filtros">
-        <div class="campo-filtro campo-cliente">
-          <label for="input-cpf">Cliente</label>
-          <select id="input-cpf">
-            <option value="">Todos os clientes...</option>
-          </select>
-        </div>
+          <form id="form-filtro-multas" class="barra-filtros">
+            <div class="campo-filtro campo-cliente">
+              <label for="input-cpf">Cliente</label>
+              <select id="input-cpf">
+                <option value="">Todos os clientes...</option>
+              </select>
+            </div>
 
-        <div class="campo-filtro">
-          <label for="input-categoria">Categoria</label>
-          <select id="input-categoria">
-            <option value="">Todas as categorias...</option>
-          </select>
-        </div>
+            <div class="campo-filtro">
+              <label for="input-categoria">Categoria</label>
+              <select id="input-categoria">
+                <option value="">Todas as categorias...</option>
+              </select>
+            </div>
 
-        <div class="campo-filtro">
-          <label for="datahora-inicio">Gerada a partir de</label>
-          <input type="datetime-local" id="datahora-inicio">
-        </div>
+            <div class="campo-filtro">
+              <label for="datahora-inicio">Gerada a partir de</label>
+              <input type="datetime-local" id="datahora-inicio" />
+            </div>
 
-        <div class="campo-filtro">
-          <label for="datahora-fim">Até</label>
-          <input type="datetime-local" id="datahora-fim">
-        </div>
+            <div class="campo-filtro">
+              <label for="datahora-fim">Até</label>
+              <input type="datetime-local" id="datahora-fim" />
+            </div>
 
-        <button type="submit" class="botao-filtrar">Filtrar Multas</button>
-      </form>
+            <button type="submit" class="botao-filtrar">Filtrar</button>
+          </form>
 
-      <div class="tabela-container">
-        <table class="tabela-multas">
-          <thead>
-            <tr>
-              <th>ID Locação</th>
-              <th>Cliente</th>
-              <th>Categoria / Veículo</th>
-              <th>Tipo de Multa</th>
-              <th>Gerada em</th>
-              <th>Valor</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="corpo-tabela-multas">
-            <tr>
-              <td colspan="7">Carregando multas...</td>
-            </tr>
-          </tbody>
-        </table>
+          <div class="tabela-container">
+            <table class="tabela-multas">
+              <thead>
+                <tr>
+                  <th>ID Locação</th>
+                  <th>Cliente</th>
+                  <th>Categoria / Veículo</th>
+                  <th>Tipo de Multa</th>
+                  <th>Gerada em</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela-multas">
+                <tr>
+                  <td colspan="7">Carregando multas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
+    </main>
 
-      </div>
+    <footer id="footer"></footer>
 
-     </main>
-
-     <script src="pagamentos.js"></script>
-     <script src="multas.js"></script>
-
-     <footer id="footer"></footer>
+    <script src="pagamentos.js"></script>
+    <script src="multas.js"></script>
 
     <script>
       fetch("../../components/header_perfil.html")

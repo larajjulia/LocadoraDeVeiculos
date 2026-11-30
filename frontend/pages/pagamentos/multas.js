@@ -60,18 +60,8 @@ async function buscarEMostrarMultas(event) {
   const dataFim = document.getElementById('datahora-fim')?.value || '';
 
   const tbody = document.getElementById('corpo-tabela-multas');
-  const spanNomeUsuario = document.querySelector('.nome-usuario');
 
   if (!tbody) return;
-
-  if (spanNomeUsuario && selectCpf) {
-    if (cpf) {
-      const textoOpcao = selectCpf.options[selectCpf.selectedIndex].text;
-      spanNomeUsuario.textContent = textoOpcao.split(' (')[0];
-    } else {
-      spanNomeUsuario.textContent = 'Todos os Clientes';
-    }
-  }
 
   tbody.innerHTML = '<tr><td colspan="7">Buscando multas...</td></tr>';
 
