@@ -81,16 +81,19 @@ class LocacaoDatabase():
 
 
     def get_valorPorCliente(self, data_inicio: str = "", data_fim: str = ""):
-        query = f"""
-                SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, SUM(L.Valor_Locacao) AS Valor_Locacao_Total
+        inicio = data_inicio if data_inicio else None
+        fim = data_fim if data_fim else None
+        query = """
+                SELECT CL.CPF, CL.Nome_completo AS Nome, COUNT(L.ID_Locacao) AS Qtd_Locacoes, COALESCE(SUM(L.Valor_Locacao), 0)::FLOAT AS Valor_Locacao_Total
                 FROM Cliente AS CL, Locacao AS L
                 WHERE CL.CPF = L.CPF AND
-                    L.DataHora_Retirada BETWEEN '{data_inicio}'::TIMESTAMP AND '{data_fim}'::TIMESTAMP
+                    AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada >= %s::TIMESTAMP)
+                    AND (%s::TIMESTAMP IS NULL OR L.DataHora_Retirada <= %s::TIMESTAMP)
                 GROUP BY CL.CPF, CL.Nome_Completo
                 ORDER BY Valor_Locacao_Total DESC;
                 """
-        
-        return self.db.execute_select_all(query)
+        params = (inicio, inicio, fim, fim)
+        return self.db.execute_select_all(query, params)
 
 
     def get_valoresParaCliOuCat(self, cpf: str = "", categoria: str = "", data_inicio: str = "", data_fim: str = ""):
