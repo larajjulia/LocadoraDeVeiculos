@@ -53,100 +53,6 @@ main {
     color: #ffffff;
 }
 
-/* CARDS COM AS MULTAS */
-
-.cards-multas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 24px;
-}
-
-.card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card img {
-    width: 100%;
-    height: 160px; 
-    object-fit: cover;
-}
-
-.card-conteudo {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.card-conteudo p {
-    margin: 0 0 20px 0;
-    color: #555;
-    line-height: 1.5;
-    flex-grow: 1;
-}
-
-.card-dados {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 16px;
-    margin: 12px 0 20px 0;
-}
-
-.dado-item {
-    display: flex;
-    align-items: baseline;
-    gap: 0px;
-    font-size: 0.9rem;
-}
-
-.dado-item.linha-inteira {
-    grid-column: 1 / -1;
-}
-
-.dado-item .rotulo {
-    font-weight: bold;
-    color: #333;
-    white-space: nowrap;
-}
-
-.dado-item .valor {
-    color: #555;
-    word-break: break-word;
-}
-
-.card .botao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-decoration: none;
-    background-color: #2F4156;
-    color: #ffffff;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-weight: bold;
-}
-
-.card .botao .icone-botao {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
-
-.card .botao:hover {
-    background-color: #0056b3;
-}
-
 /* BARRA LATERAL */
 
 .barra-lateral {
@@ -180,172 +86,348 @@ main {
     text-decoration: underline;
 }
 
-/* TABELA DE DADOS - RESERVAS */ 
-
-.tabela-dados {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.tabela-dados th,
-.tabela-dados td {
-    padding: 14px 18px;
-    text-align: left;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.tabela-dados thead {
-    background-color: #f4f6f9;
-    color: #222222;
-    font-weight: bold;
-}
-
-.tabela-dados tbody tr:hover {
-    background-color: #f9fbfd;
-}
-
-.tabela-dados tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* FORMULÁRIO DE BUSCA */
-.filtro-cpf,
-#form-busca-cpf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0;
-  padding: 16px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
-#form-busca-cpf select,
-#form-busca-cpf input {
-  flex: 1;
-  min-width: 240px;
-  padding: 10px 14px;
-  font-size: 15px;
-  color: #1e293b;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-#form-busca-cpf select:focus,
-#form-busca-cpf input:focus {
-  background-color: #ffffff;
-  border-color: #2F4156;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
-#form-busca-cpf button {
-  padding: 10px 20px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: #2F4156;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
-}
-
-#form-busca-cpf button:hover {
-  background-color: #1d4ed8;
-}
-
-#form-busca-cpf button:active {
-  transform: scale(0.98);
-}
-
-/* Container em linha única */
-.barra-filtros {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap; /* Impede que os itens caiam para a linha de baixo */
-  align-items: flex-end; /* Alinha o botão na base dos inputs */
-  gap: 12px;
-  width: 100%;
-  background-color: #ffffff;
-  padding: 18px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-  border: 1px solid #e5e9f2;
-  margin-bottom: 28px;
+* {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-/* Cada bloco (Label + Input) divide o espaço horizontal */
+html,
+body {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f2f5f9 12%,
+    #93aac6 24%,
+    #627d9e 42%,
+    #4c6687 72%,
+    #394f6b 100%
+  );
+}
+
+main.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 56px 90px;
+}
+
+.perfil-usuario {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 48px;
+}
+
+.avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  flex-shrink: 0;
+}
+
+.info-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-usuario h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.info-usuario span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  padding-left: 6px;
+}
+
+.layout-dashboard {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+
+.sidebar {
+  position: sticky;
+  top: 28px;
+  margin-top: 12px;
+  align-self: start;
+  z-index: 10;
+}
+
+.menu-lateral {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.menu-lateral a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.ativo {
+  color: #ffffff;
+  font-weight: 700;
+  transform: translateX(2px);
+}
+
+.menu-lateral a.sair {
+  margin-top: 8px;
+}
+
+
+.secao-faturamento,
+.secao-multas {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 40px;
+}
+
+.titulo-secao {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+/* BARRA DE FILTROS */
+
+.barra-filtros {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+}
+
 .campo-filtro {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1;
-  min-width: 0; /* Essencial para o input datetime-local não estourar a largura */
+  flex: 1 1 170px;
+  min-width: 0;
 }
 
-/* Dá um pouco mais de espaço horizontal para o select do cliente */
+.campo-filtro:has(#filtro-cpf),
 .campo-filtro.campo-cliente {
-  flex: 1.5;
+  flex: 1.4 1 220px;
 }
 
 .campo-filtro label {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #4a5568;
+  color: rgba(255, 255, 255, 0.92);
   white-space: nowrap;
 }
 
-/* Inputs e Select ocupando 100% da sua coluna */
 .campo-filtro select,
+.campo-filtro input[type="text"],
+.campo-filtro input[type="date"],
 .campo-filtro input[type="datetime-local"] {
   width: 100%;
-  height: 40px;
+  height: 36px;
   padding: 0 10px;
-  font-size: 0.9rem;
-  font-family: inherit;
-  color: #1a202c;
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  box-sizing: border-box;
+  font-size: 0.84rem;
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+  background-color: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
   outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.campo-filtro select option {
+  background-color: #394f6b;
+  color: #ffffff;
 }
 
 .campo-filtro select:focus,
-.campo-filtro input[type="datetime-local"]:focus {
-  background-color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+.campo-filtro input:focus {
+  border-color: #ffffff;
+  background-color: rgba(30, 41, 59, 0.68);
 }
 
-/* Botão fixo na ponta direita */
+.campo-filtro input[type="date"]::-webkit-calendar-picker-indicator,
+.campo-filtro input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.grupo-botoes-filtro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .botao-filtrar {
-  flex-shrink: 0; /* Impede que o botão seja esmagado */
-  height: 40px;
-  padding: 0 20px;
-  font-size: 0.9rem;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 22px;
+  font-size: 0.82rem;
   font-weight: 600;
-  font-family: inherit;
-  color: #ffffff;
-  background-color: #2F4156;
+  font-family: "Montserrat", sans-serif;
+  color: #1e293b;
+  background-color: #d9e2ec;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .botao-filtrar:hover {
-  background-color: #1d4ed8;
+  background-color: #ffffff;
 }
+
+.botao-filtrar:active {
+  transform: scale(0.98);
+}
+
+.botao-limpar {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+  background-color: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-limpar:hover {
+  background-color: rgba(30, 41, 59, 0.7);
+  border-color: #ffffff;
+}
+
+/* TABELA DE RESULTADOS */
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tabela-faturamento,
+.tabela-multas {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-faturamento thead th,
+.tabela-multas thead th {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  padding: 14px 16px;
+  background-color: rgba(30, 41, 59, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.tabela-faturamento tbody td,
+.tabela-multas tbody td {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  vertical-align: middle;
+}
+
+.tabela-faturamento tbody tr:first-child td,
+.tabela-multas tbody tr:first-child td {
+  border-top: none;
+}
+
+.tabela-faturamento tbody tr:hover,
+.tabela-multas tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.tabela-faturamento tfoot td,
+.tabela-multas tfoot td {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 14px 16px;
+  background-color: rgba(30, 41, 59, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.valor-destaque {
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.badge-categoria {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.texto-centralizado {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 20px 16px;
+}
+
+
