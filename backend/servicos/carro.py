@@ -162,5 +162,22 @@ class CarrosDoDatabase():
                 """
         return self.db.execute_select_all(query)
 
+    def placa_em_manutencao(self, placa: str, retirada: str, devolucao: str) -> bool:
+        query = """
+                SELECT 1 FROM manutencao m
+                WHERE m.placa_veiculo = %(placa)s
+                AND m.inicio <= %(devolucao)s::timestamp
+                AND COALESCE(m.fim, 'infinity'::timestamp) >= %(retirada)s::timestamp
+                LIMIT 1
+                """
+        params = {"placa": placa, "retirada": retirada, "devolucao": devolucao}
+        return len(self.db.execute_select_all(query, params)) > 0
+
+    def registra_manutencao(self, placa: str, inicio: str, fim: str | None):
+        statement = """
+                INSERT INTO manutencao (placa_veiculo, inicio, fim)
+                VALUES (%(placa)s, %(inicio)s, %(fim)s)
+                """
+        self.db.execute_statement(statement, {"placa": placa, "inicio": inicio, "fim": fim})
 
          

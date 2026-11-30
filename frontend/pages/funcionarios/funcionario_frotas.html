@@ -95,6 +95,22 @@
                     </div>
                     <button type="submit" class="btn-claro">Adicionar</button>
                 </form>
+                                <h2 class="subtitulo">Bloquear veículo para manutenção</h2>
+                <form id="form-manutencao" class="caixa form-manutencao">
+                    <input type="text" id="man-placa" placeholder="Placa do veículo" required>
+                    <label>Início <input type="datetime-local" id="man-inicio" required></label>
+                    <label>Fim (vazio = sem previsão) <input type="datetime-local" id="man-fim"></label>
+                    <button type="submit" class="btn-claro">Bloquear</button>
+                </form>
+
+                <h2 class="subtitulo">Veículos bloqueados em um período</h2>
+                <form id="form-bloqueados" class="caixa form-manutencao">
+                    <label>De <input type="datetime-local" id="blq-de" required></label>
+                    <label>Até <input type="datetime-local" id="blq-ate" required></label>
+                    <button type="submit" class="btn-claro">Consultar</button>
+                </form>
+                <p id="msg-bloqueados"></p>
+                <ul id="lista-bloqueados"></ul>
             </section>
         </div>
     </main>

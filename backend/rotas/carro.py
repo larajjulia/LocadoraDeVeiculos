@@ -70,3 +70,19 @@ def get_taxaDeUtilizacao():
     categoria = request.args.get("categoria", "")
 
     return jsonify()
+
+# RF02
+@carros_blueprint.route("/carros/manutencao", methods=["POST"])
+def post_manutencao():
+    json = request.get_json() or {}
+    placa = str(json.get("placa", "")).strip().upper()
+    inicio = json.get("inicio", "")
+    fim = json.get("fim") or None
+
+    if not placa or not inicio:
+        return jsonify({"erro": "Informe a placa e o início da manutenção."}), 400
+    if fim and fim < inicio:
+        return jsonify({"erro": "O fim não pode ser antes do início."}), 400
+
+    CarrosDoDatabase().registra_manutencao(placa, inicio, fim)
+    return jsonify("Manutenção registrada. Veículo bloqueado no período."), 200

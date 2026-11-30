@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
 from servicos.locacoes import LocacaoDatabase
+from servicos.carro import CarrosDoDatabase
 
 locacao_blueprint = Blueprint("locacao", __name__)
 
@@ -57,6 +58,11 @@ def post_locacao():
 
    valor_locacao = 0
    valor_total = 0
+   
+    # RF02: bloqueia veículo em manutenção (preventiva ou corretiva)
+   if CarrosDoDatabase().placa_em_manutencao(placa_veiculo, data_retirada, data_devolucao_prevista):
+      return jsonify({"erro": "Veículo indisponível: em manutenção no período solicitado."}), 409
+
 
    try:
       db = LocacaoDatabase()

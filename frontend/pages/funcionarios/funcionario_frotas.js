@@ -48,3 +48,53 @@ async function carregarHistorico() {
 
 form.addEventListener("submit", (e) => { e.preventDefault(); carregarHistorico(); });
 periodo.addEventListener("change", () => { if (placaInput.value.trim()) carregarHistorico(); });
+
+// RF02 - bloquear veículo para manutenção
+document.getElementById("form-manutencao").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const corpo = {
+    placa: document.getElementById("man-placa").value.trim().toUpperCase(),
+    inicio: document.getElementById("man-inicio").value.replace("T", " "),
+    fim: document.getElementById("man-fim").value.replace("T", " ") || null,
+  };
+  try {
+    const resp = await fetch(`${API}/carros/manutencao`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo),
+    });
+    const msg = await resp.json();
+    alert(resp.ok ? msg : msg.erro || "Erro ao registrar a manutenção.");
+    if (resp.ok) {
+      e.target.reset();
+      if (placaInput.value.trim()) carregarHistorico(); // atualiza o histórico (RF10)
+    }
+  } catch {
+    alert("Não foi possível registrar a manutenção.");
+  }
+});
+
+// RF02 - listar bloqueados no período
+document.getElementById("form-bloqueados").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("msg-bloqueados");
+  const ul = document.getElementById("lista-bloqueados");
+  ul.replaceChildren();
+  const params = new URLSearchParams({
+    retirada: document.getElementById("blq-de").value.replace("T", " "),
+    devolucao: document.getElementById("blq-ate").value.replace("T", " "),
+  });
+  try {
+    const resp = await fetch(`${API}/carros/carros-bloqueados?${params}`);
+    if (!resp.ok) throw new Error();
+    const carros = await resp.json();
+    msg.textContent = carros.length ? "" : "Nenhum veículo bloqueado nesse período.";
+    carros.forEach((c) => {
+      const li = document.createElement("li");
+      li.textContent = `${c.placa_veiculo} — ${c.modelo}`;
+      ul.appendChild(li);
+    });
+  } catch {
+    msg.textContent = "Não foi possível consultar os bloqueios.";
+  }
+});

@@ -55,3 +55,9 @@ input:focus { border-bottom-color: #fff; }
 .badge-situacao.disponivel { background: rgba(22,101,52,.65); }
 .badge-situacao.locado { background: rgba(30,64,175,.65); }
 .badge-situacao.manutencao { background: rgba(154,52,18,.65); }
+
+.form-manutencao { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; }
+.form-manutencao label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; font-weight: 600; }
+.form-manutencao input { min-width: 180px; }
+input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+#lista-bloqueados { list-style: none; font-size: .85rem; display: flex; flex-direction: column; gap: 6px; }
