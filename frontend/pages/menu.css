@@ -1,0 +1,37 @@
+/* menu + conteúdo em duas colunas (igual ao dashboard) */
+main.conteudo { margin: 0 auto; width: 100%; max-width: 1200px; }
+body { overflow: visible; min-height: 100vh; }
+
+.painel, .layout-dashboard { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+.painel-conteudo { min-width: 0; }
+.painel-conteudo > .secao:first-child { margin-top: 0; }
+.tabela-rolagem { overflow-x: auto; }
+
+.painel .barra-lateral,
+.layout-dashboard .barra-lateral {
+    position: sticky; top: 24px; left: auto;
+    width: auto; height: auto; padding: 12px;
+    display: block; overflow: visible; z-index: 10;
+    border-radius: 12px; background: #2f4156;
+}
+.painel .barra-lateral a,
+.layout-dashboard .barra-lateral a {
+    display: block; padding: 12px 16px; border-radius: 8px;
+    color: #fff; text-decoration: none; font-weight: 600;
+}
+.painel .barra-lateral a:hover,
+.painel .barra-lateral a.ativo,
+.layout-dashboard .barra-lateral a:hover,
+.layout-dashboard .barra-lateral a.ativo { background: rgba(255, 255, 255, 0.15); text-decoration: none; }
+
+@media (max-width: 760px) {
+    .painel, .layout-dashboard { grid-template-columns: 1fr; }
+    .painel .barra-lateral, .layout-dashboard .barra-lateral { position: static; }
+}
+
+/* páginas em que o aside é filho direto do .conteudo (locação do funcionário) */
+.conteudo > .barra-lateral { position: sticky; top: 24px; padding: 12px; border-radius: 12px; background: #2f4156; }
+.conteudo > .barra-lateral nav { gap: 0; padding-top: 0; align-items: stretch; }
+.conteudo > .barra-lateral a { display: block; padding: 12px 16px; border-radius: 8px; color: #fff; font-size: 0.95rem; font-weight: 600; opacity: 1; }
+.conteudo > .barra-lateral a:hover,
+.conteudo > .barra-lateral a.ativo { background: rgba(255, 255, 255, 0.15); opacity: 1; }

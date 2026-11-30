@@ -3,51 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Locação</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Dashboard</title>
     <link rel="stylesheet" href="../../index.css">
     <link rel="stylesheet" href="/frontend/components/header_perfil.css">
     <link rel="stylesheet" href="/frontend/components/footer.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="/frontend/images/favicon.png" type="image/x-icon">
 </head>
 <body>
     <div id="header_perfil"></div>
 
     <main class="conteudo">
-
-        <!-- MENU LATERAL -->
-        <aside class="barra-lateral">
-            <nav>
-                <a href="/frontend/pages/dashboard/dashboard.html">Dashboard</a>
-                <a href="/frontend/pages/locacao/locacao.html" class="ativo">Locações</a>
-                <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
-                <a href="/frontend/pages/funcionarios/funcionario.html">Frotas</a>
-                <a href="#secao4">Configurações</a>
-                <a href="/frontend/pages/home/home.html#main">Sair</a>
-            </nav>
-        </aside>
-
         <div class="perfil-usuario">
             <img src="../../images/icone-usuario.png" alt="Foto do usuário" class="user-photo">
-            <span class="nome-usuario">Seu Nome</span>
-            <span class="cargo">Cargo</span>
+            <div>
+                <span class="nome-usuario">Seu Nome</span>
+                <span class="cargo">Cargo</span>
+            </div>
         </div>
-        
-        <h1 class="dashboard">Dashboard Geral</h1>
-        
-        
-            <p class="i">Indicadores Financeiros</p>
 
-       
+        <div class="painel">
+            <!-- MENU LATERAL -->
+            <aside class="barra-lateral">
+                <nav>
+                    <a href="/frontend/pages/dashboard/dashboard.html" class="ativo">Dashboard</a>
+                    <a href="/frontend/pages/locacao_funcionario/locacao_funcionario.html">Locações</a>
+                    <a href="/frontend/pages/pagamentos/pagamentos.html">Pagamentos</a>
+                    <a href="/frontend/pages/funcionarios/funcionario_frotas.html">Frotas</a>
+                    <a href="#secao4">Configurações</a>
+                    <a href="/frontend/pages/home/home.html#main">Sair</a>
+                </nav>
+            </aside>
 
-       
-            <p class="g">Gestão</p>
-        
-            <p class="o">Operações de Frota</p>
-        
-        </main>
+            <div class="painel-conteudo">
+                <h1>Dashboard Geral</h1>
 
-        <div id="footer"></div>
+                <form id="filtros" class="filtros-dashboard">
+                    <label>De <input type="date" name="inicio" required></label>
+                    <label>Até <input type="date" name="fim" required></label>
+                    <label>Agrupar por
+                        <select name="agrupar">
+                            <option value="categoria">Categoria</option>
+                            <option value="cliente">Cliente</option>
+                        </select>
+                    </label>
+                    <button type="submit">Filtrar</button>
+                </form>
+                <p id="aviso" role="status"></p>
+
+                <h2>Indicadores Financeiros</h2>
+
+                <section class="cartao">
+                    <h3>Total pago por cliente no período</h3>
+                    <select id="cliente" aria-label="Cliente">
+                        <option value="">Selecione um cliente...</option>
+                    </select>
+                    <div class="indicadores">
+                        <div>Total pago <strong id="pago-total">—</strong></div>
+                        <div>Em locações <strong id="pago-locacoes">—</strong></div>
+                        <div>Em multas <strong id="pago-multas">—</strong></div>
+                    </div>
+                </section>
+
+                <section class="cartao">
+                    <h3>Valor das locações e multas</h3>
+                    <div class="grafico"><canvas id="grafico-grupos"></canvas></div>
+                </section>
+
+                <section class="cartao">
+                    <h3>Receita mensal das locações</h3>
+                    <div class="grafico"><canvas id="grafico-mensal"></canvas></div>
+                </section>
+
+                <h2>Gestão</h2>
+                <div class="grade">
+                    <section class="cartao">
+                        <h3>Multas por motivo (R$)</h3>
+                        <div class="grafico"><canvas id="grafico-motivos"></canvas></div>
+                    </section>
+                    <section class="cartao">
+                        <h3>Duração média das locações</h3>
+                        <div class="grafico"><canvas id="grafico-duracao"></canvas></div>
+                    </section>
+                </div>
+
+                <h2>Operação da Frota</h2>
+                <p><a class="link-frota" href="/frontend/pages/funcionarios/funcionario.html">Ver na página de Frotas →</a></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
     <script>
       fetch("/frontend/components/header_perfil.html")
       .then((response) => response.text())
@@ -60,7 +107,9 @@
           document.getElementById("footer").innerHTML = html;
       });
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="/frontend/components/reveal.js"></script>
-  </body>
+</body>
 </html>
